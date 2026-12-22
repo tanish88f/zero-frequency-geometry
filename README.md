@@ -103,7 +103,11 @@ tests/            checks of the code, the theorem and the saved results
 
 This is research on measuring risk. It is not a trading strategy or investment advice.
 
-To cite this work, see [CITATION.cff](CITATION.cff).
+To cite the paper: Singh, T. (2026). *Zero-Frequency Geometry as a Hidden Dimension of Systemic Risk: A Theorem and a Failed Test*. Preprint.
+[doi.org/10.6084/m9.figshare.35468998](https://doi.org/10.6084/m9.figshare.35468998)
+
+To cite this release of the code: [doi.org/10.6084/m9.figshare.35469001](https://doi.org/10.6084/m9.figshare.35469001). See also
+[CITATION.cff](CITATION.cff).
 
 ---
 

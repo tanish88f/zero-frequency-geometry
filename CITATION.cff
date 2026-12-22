@@ -19,3 +19,15 @@ keywords:
 abstract: >-
   Code, saved results and paper on whether markets share long-run covariance that same-day covariance cannot show,
   with a proof that the two are unrestricted by each other and a failed test on U.S. data from 2007 to 2024.
+doi: "10.6084/m9.figshare.35469001"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Zero-Frequency Geometry as a Hidden Dimension of Systemic Risk: A Theorem and a Failed Test"
+  authors:
+    - given-names: "Tanish"
+      family-names: "Singh"
+      orcid: "https://orcid.org/0009-0004-4755-6169"
+  year: 2026
+  journal: "Figshare preprint"
+  doi: "10.6084/m9.figshare.35468998"
