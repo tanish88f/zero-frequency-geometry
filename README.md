@@ -5,11 +5,12 @@ through moves that build up over the following days. This project proves that sa
 about such a link, then looks for one between U.S. equities, credit, interest rates and volatility from 2007 to
 2024. The test I planned in advance failed. A better test finds no reliable link either.
 
-![Left: false-alarm rates of the planned test on 1,000 shuffled copies of the data, spread from 0 to over 60%, with the real rate of 17% well inside. Right: long-run minus same-day coupling in 18 yearly windows, almost all inside the range noise alone produces.](figures/summary.png)
+![Three panels. a: three models with the same correlation of 0.3 on any single day, whose correlations over longer intervals go to 0.9, 0.3 and −0.6. b: false-alarm rates of the planned test on 1,000 shuffled copies of the data, spread from 0 to over 60%, with the real rate of 17% well inside. c: long-run minus same-day coupling in 18 yearly windows, almost all inside the range noise alone produces.](figures/summary.png)
 
-**Left:** the planned test allowed 5% false alarms in calm periods and real data gave 17%. Data shuffled so that
-nothing is there give 14% at the median, so the test could not work. **Right:** the second test compares each
-year with copies in which whole days have their sign flipped. The measured coupling is mostly what noise produces.
+**a:** the theorem. Same-day correlation does not say what happens over weeks. **b:** the planned test allowed 5% false
+alarms in calm periods and real data gave 17%. Data shuffled so that nothing is there give 14% at the median, so the test
+could not work. **c:** the second test compares each year with copies in which whole days have their sign flipped. The
+measured coupling is mostly what noise produces.
 
 The paper is [paper/main.pdf](paper/main.pdf). It has not been peer reviewed.
 

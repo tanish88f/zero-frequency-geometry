@@ -2,81 +2,96 @@
 import json
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from figstyle import BLUE, BLUES, DASH, FULL, GREY, INK, LIGHT, MUTED, ORANGE, clean, dot, panel, plt, save
+from longrun import matched_var
+
 ROOT = Path(__file__).resolve().parent
-RES, FIG, TAB = ROOT / "results", ROOT / "figures", ROOT / "paper" / "tables"
-INK, MUTED, GRID, BLUE, ORANGE, GREY = "#191919", "#666666", "#e6e6e6", "#257de0", "#f47230", "#b9b9b9"
-EVENTS = {"Lehman": "2008-09-15", "Volatility spike": "2018-02-05", "Covid": "2020-02-20", "Rate rises": "2022-06-13"}
+RES, FIG, TAB = ROOT / "results", ROOT / "paper" / "figs", ROOT / "paper" / "tables"
+EVENTS = {"Lehman": "2008-09-15", "volatility spike": "2018-02-05", "Covid": "2020-02-20", "rate rises": "2022-06-13"}
 
 
-def style(ax):
-    ax.set_axisbelow(True)
-    ax.grid(axis="y", color=GRID, lw=0.8)
-    for side in ("top", "right", "left"):
-        ax.spines[side].set_visible(False)
-    ax.spines["bottom"].set_color(GRID)
-    ax.tick_params(length=0, colors=MUTED, labelsize=9.5)
-
-
-def save(fig, name):
-    fig.savefig(FIG / f"{name}.png", dpi=200, bbox_inches="tight")
-    fig.savefig(ROOT / "paper" / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
-    plt.close(fig)
+def correlation_by_horizon(long_run, same_day=0.3, days=400):
+    """Correlation of h-day sums of two series with a given same-day and long-run correlation (Theorem 1)."""
+    gamma, s = np.array([[1, same_day], [same_day, 1]]), 4 * np.array([[1, long_run], [long_run, 1]])
+    a = matched_var(gamma, s)[0]
+    lag, total, tilt, out = gamma.copy(), gamma.copy(), np.zeros((2, 2)), []
+    for h in range(1, days + 1):
+        v = h * total - tilt                              # sum over |l| < h of (h - |l|) Gamma(l)
+        out.append(v[0, 1] / np.sqrt(v[0, 0] * v[1, 1]))
+        lag = a @ lag
+        total, tilt = total + lag + lag.T, tilt + h * (lag + lag.T)
+    return np.array(out)
 
 
 def summary(win, reg, shuffled):
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10.6, 4.1), gridspec_kw={"width_ratios": [1, 1.25]})
+    fig = plt.figure(figsize=(FULL, 2.35))
+    a, b, c = (fig.add_axes([left, .2, width, .65]) for left, width in ((.062, .255), (.388, .235), (.70, .29)))
+    h = np.arange(1, 401)
+    for r, color in ((.9, BLUES[3]), (.3, BLUES[2]), (-.6, BLUES[0])):
+        a.plot(h, correlation_by_horizon(r), color=color)
+    dot(a, 1, .3, INK)
+    for r, y in ((.9, .6), (.3, .335), (-.6, -.36)):
+        a.text(330, y, f"long run {r:.1f}".replace("-", "−"), fontsize=7, ha="right", va="center" if r != .3 else "bottom")
+    a.set_xscale("log")
+    a.set_xticks([1, 10, 100], ["1", "10", "100"])
+    a.minorticks_off()
+    a.set_ylim(-.65, .98)
+    a.set_yticks([-.5, 0, .5])
+    a.set_xlabel("return interval (days)")
+    a.set_ylabel("correlation of two markets", labelpad=1)
+    clean(a)
+    panel(a, "a", "One same day, three long runs")
+
     fa = shuffled.false_alarm_mean * 100
-    a.hist(fa, bins=np.arange(0, 101, 5), weights=np.full(len(fa), 100 / len(fa)), color=GREY, rwidth=0.9)
-    real = reg["real_daily_windows"]["false_alarm_mean"] * 100
-    a.axvline(5, color=INK, lw=1.2, ls=(0, (4, 3)))
-    a.axvline(real, ymax=0.84, color=ORANGE, lw=2)
-    top = a.get_ylim()[1]
-    a.text(real + 2, top * 0.84, f"real markets, {real:.0f}%", fontsize=9.5, color=INK)
-    a.text(6.5, top * 0.99, "limit, 5%", fontsize=9.5, color=INK, va="bottom")
-    a.set_ylim(0, top * 1.1)
-    a.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
-    a.xaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
-    a.set_xlabel("false alarms in calm periods", fontsize=9.5, color=MUTED)
-    a.set_title("First test, on shuffled days (share of draws)", loc="left", fontsize=11, pad=10)
-    style(a)
+    b.hist(fa, bins=np.arange(0, 101, 5), weights=np.full(len(fa), 100 / len(fa)), color=GREY, rwidth=.86)
+    real, top = reg["real_daily_windows"]["false_alarm_mean"] * 100, b.get_ylim()[1]
+    b.plot([5, 5], [0, top * 1.02], color=INK, lw=.9, ls=DASH)
+    b.plot([real, real], [0, top * .8], color=ORANGE, lw=1.6)
+    b.text(6.5, top * .97, "limit 5%", fontsize=7)
+    b.text(real + 2, top * .74, f"real markets {real:.0f}%", fontsize=7)
+    b.set_ylim(0, top * 1.06)
+    b.set_xticks([0, 50, 100])
+    b.set_xlabel("false alarms in calm periods (%)")
+    b.set_ylabel("shuffled copies (%)", labelpad=1)
+    clean(b)
+    panel(b, "b", "The planned test on noise")
 
     x = np.arange(len(win))
-    b.bar(x, win.noise_high - win.noise_low, bottom=win.noise_low, width=0.62, color="#dedede", label="range from noise alone (95%)")
-    b.plot(x, win.excess, "o", color=BLUE, ms=8, mec="white", mew=1.3, label="measured")
-    b.axhline(0, color=MUTED, lw=0.9)
-    b.set_xticks(x[::3], [str(e)[:4] for e in win.end[::3]])
-    b.set_xlabel("year in which each 252-day window ends", fontsize=9.5, color=MUTED)
-    b.set_title("Second test: long-run minus same-day coupling", loc="left", fontsize=11, pad=10)
-    b.set_ylim(win.noise_low.min() - 0.01, max(win.noise_high.max(), win.excess.max()) * 1.28)
-    b.legend(frameon=False, fontsize=9.5, loc="upper left", ncol=2, handletextpad=0.5, columnspacing=1.4)
-    style(b)
-    fig.tight_layout(w_pad=3)
-    save(fig, "summary")
+    c.bar(x, win.noise_high - win.noise_low, bottom=win.noise_low, width=.66, color=LIGHT, label="no link, 95%")
+    c.axhline(0, color=INK, lw=.8)
+    dot(c, x, win.excess, BLUE, label="measured")
+    c.set_xticks(x[::4], [str(e)[:4] for e in win.end[::4]])
+    c.set_yticks([0, .1, .2])
+    c.set_xlabel("end of the one-year window")
+    c.set_ylabel("long-run minus same-day share", labelpad=1)
+    c.set_ylim(win.noise_low.min() - .01, win.noise_high.max() * 1.3)
+    c.legend(loc="upper left", bbox_to_anchor=(-.02, 1.05), ncol=2, handletextpad=.4, columnspacing=1.2)
+    clean(c)
+    panel(c, "c", "The sign-flip test")
+    save(fig, "summary", FIG, ROOT / "figures/summary.png")
 
 
 def timeline(s, high):
-    fig, ax = plt.subplots(figsize=(10.6, 3.6))
+    fig = plt.figure(figsize=(FULL, 2.05))
+    ax = fig.add_axes([.05, .12, .94, .82])
     ax.axvspan(pd.Timestamp("2013-01-01"), pd.Timestamp("2014-12-31"), color="#eef4fc", lw=0)
-    ax.plot(s.index, s.HS, color=BLUE, lw=1.3)
-    ax.axhline(high, color=INK, lw=1, ls=(0, (4, 3)))
+    ax.plot(s.index, s.HS, color=BLUE, lw=.9)
+    ax.axhline(high, color=INK, lw=.9, ls=DASH)
     lo, hi = s.HS.min(), s.HS.max()
-    ax.set_ylim(lo - 0.4, hi + 1.9)
+    ax.set_ylim(lo - .4, hi + 1.6)
     for name, d in EVENTS.items():
-        ax.axvline(pd.Timestamp(d), color=ORANGE, lw=1.2)
-        left = name == "Volatility spike"
-        ax.text(pd.Timestamp(d) + pd.Timedelta(days=-45 if left else 45), hi + 1.0, name, fontsize=9.5, ha="right" if left else "left")
-    ax.text(pd.Timestamp("2014-01-01"), lo, "calibration", fontsize=9.5, color=MUTED, ha="center")
-    ax.text(pd.Timestamp("2022-09-01"), high + 0.2, "alarm level", fontsize=9.5, color=MUTED)
-    ax.set_ylabel("hidden synchronization score", fontsize=9.5, color=MUTED)
-    style(ax)
-    save(fig, "timeline")
+        d, left = pd.Timestamp(d), name == "volatility spike"
+        ax.plot([d, d], [lo - .4, hi + 1.4], color=ORANGE, lw=1)
+        ax.text(d + pd.Timedelta(days=-45 if left else 45), hi + 1.4, name, fontsize=7, ha="right" if left else "left", va="top")
+    ax.text(pd.Timestamp("2014-01-01"), lo, "calibration", fontsize=7, color=MUTED, ha="center")
+    ax.text(pd.Timestamp("2022-09-01"), high + .15, "alarm level", fontsize=7, va="bottom")
+    ax.set_ylabel("score", labelpad=1)
+    ax.set_xlim(s.index[0], s.index[-1])
+    clean(ax)
+    save(fig, "timeline", FIG, ROOT / "figures/timeline.png")
 
 
 def table(name, spec, head, rows):
@@ -108,9 +123,7 @@ def tables(reg, test, pairs, sim, planted):
 
 
 def main():
-    plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK, "axes.labelcolor": INK})
     TAB.mkdir(exist_ok=True)
-    FIG.mkdir(exist_ok=True)
     load = lambda n: json.loads((RES / n).read_text())
     reg, test, sim = load("registered_checks.json"), load("coupling_test.json"), load("simulation.json")
     high = json.loads((ROOT / "registration" / "registered_results.json").read_text())["thresholds"]["HS_high_95"]

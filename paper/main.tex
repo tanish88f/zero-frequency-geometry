@@ -7,7 +7,7 @@
 \title{Zero-Frequency Geometry as a Hidden Dimension of Systemic Risk:\\ A Theorem and a Failed Test}
 \author{Tanish Singh}
 \affiliation{Iowa State University\\[3pt]{\normalsize ORCID: \href{https://orcid.org/0009-0004-4755-6169}{0009-0004-4755-6169}\quad \href{mailto:tanish48@proton.me}{tanish48@proton.me}}}
-\date{Version 1.0, December 2026}
+\date{Working paper, version 1.1, December 2026}
 
 \begin{document}
 \maketitle
@@ -31,35 +31,27 @@ systemic risk; long-run covariance; spectral density at frequency zero; principa
 
 \section{Introduction}\label{sec:intro}
 
-\paragraph{Problem.} Measures of systemic risk often ask how much markets move together. The absorption ratio of \citet{KritzmanLiPageRigobon2011}, average correlation
+Measures of systemic risk often ask how much markets move together. The absorption ratio of \citet{KritzmanLiPageRigobon2011}, average correlation
 and the leading principal component all answer from the covariance of returns on the same day. Suppose instead that a move in credit reaches
 equities over the following days. The same-day covariance may not change at all, while the covariance of weekly or monthly returns does.
 The quantity that sums these delayed effects is the long-run covariance, the spectral density at frequency zero up to a constant.
 
-\paragraph{Theorem.} How much does the same-day covariance reveal about the long-run one? Nothing. Any two positive definite matrices can be the same-day and
-the long-run covariance of one stationary model (Theorem~\ref{thm:free}).
+\paragraph{What is proved.} The same-day covariance reveals nothing about the long-run one. Any two positive definite matrices can be the same-day and
+the long-run covariance of one stationary model (Theorem~\ref{thm:free}), so a hidden link can take any size up to a stated limit
+(Corollary~\ref{cor:range}). Flipping the sign of whole days gives a test for such a link that holds everything about the same day fixed (Proposition~\ref{prop:sign}).
 
-\paragraph{Evidence.} Do equities, credit, interest rates and volatility share more long-run covariance than their same-day covariance shows? A plan
-written before the data were run set out a statistic, its pass marks and what would end the project. The statistic failed. Section~\ref{sec:first} reports
-that result and shows that the plan's rules could not have separated a real effect from noise. Section~\ref{sec:second} gives a test that can. It finds no reliable excess.
+\paragraph{What the data show.} Fig.~\ref{fig:summary} gives the main results. Do U.S.\ equities, credit, interest rates and volatility share more long-run covariance than their same-day
+covariance shows? A plan written before the data were run set out a statistic, its pass marks and what would end the project. The statistic failed.
+Section~\ref{sec:first} reports that result and shows that the plan's rules could not have separated a real effect from noise. Section~\ref{sec:second} gives a
+test that can. It finds no reliable excess.
 
-\paragraph{What rests on what.} Table~\ref{tab:map} separates what is proved from what is measured. Proofs are in Appendix~\ref{app:proofs}.
-
-\begin{table}[t]
-\caption{What the paper shows, and on what basis.}\label{tab:map}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\columnwidth}>{\raggedright\arraybackslash}p{0.49\columnwidth}>{\raggedright\arraybackslash}p{0.20\columnwidth}@{}}
-\toprule
-Result & What it says & Basis\\
-\midrule
-Theorem~\ref{thm:free} & Same-day covariance puts no restriction on long-run covariance. & Proof\\
-Corollary~\ref{cor:range} & The hidden link can take any size up to a stated limit. & Proof\\
-Proposition~\ref{prop:sign} & Flipping the sign of whole days tests for the link and keeps the same day fixed. & Proof\\
-Section~\ref{sec:first} & The planned test failed on real data, and it could not have worked. & 2007--2024 data, shuffled copies\\
-Section~\ref{sec:second} & The better test finds no reliable link. & Same data, chosen afterwards\\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figs/summary.pdf}
+\caption{The main results. (a) Theorem~\ref{thm:free} for two markets. Three models have the same covariance on any single day, with correlation $0.3$, and their correlations
+over longer return intervals go to $0.9$, $0.3$ and $-0.6$. (b) False alarms of the planned test on $1{,}000$ shuffled copies of the data, in which there is nothing to find. (c)
+The sign-flip test in 18 separate one-year windows. Grey bars hold 95\% of the copies with flipped signs.}
+\label{fig:summary}
+\end{figure*}
 
 \paragraph{Related work.} The idea that dependence between markets differs by horizon is not new. \citet{Billio2012} measure connections through lagged
 effects, \citet{DieboldYilmaz2014} through forecast-error variances, and \citet{BarunikKrehlik2018} split those by frequency.
@@ -91,7 +83,7 @@ B=(P-I)(P+I)^{-1},\qquad P=\Gamma^{-1/2}S\,\Gamma^{-1/2}.
 \end{theorem}
 
 With Gaussian innovations, $X_t$ is normal with covariance $\Gamma$ whatever $S$ is. Every feature of the distribution of a single day's returns is then the same: volatilities, correlations,
-principal components and the absorption ratio. The proof is short, and I claim no novelty for the algebra.
+principal components and the absorption ratio. Fig.~\ref{fig:summary}(a) shows three such models with two series. The proof is short (Appendix~\ref{app:proofs}), and I claim no novelty for the algebra.
 
 Now group the $N$ variables into $K$ layers, here the four markets. Write $M_{ij}$ for the block of a matrix $M$ between layers $i$ and $j$, and define its cross-layer share
 \[
@@ -130,11 +122,11 @@ level at its 95th percentile in 2013--2014. In three later calm periods it shoul
 
 \paragraph{The result.} The first rule passed with $R^2=0.72$. The third passed. The second failed, with the score above the alarm level in 2\%, 51\% and 0\% of days in the three periods, 17\%
 on average. The plan's decision was to stop. The score also gave no early signal: it did not cross the alarm level in the four months before the Lehman failure, the February 2018 volatility spike,
-Covid or the 2022 rate rises (Figure~\ref{fig:timeline}). It rose at the time of the first three and not before.
+Covid or the 2022 rate rises (Fig.~\ref{fig:timeline}). It rose at the time of the first three and not before.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.94\textwidth]{timeline.pdf}
+\includegraphics[width=\textwidth]{figs/timeline.pdf}
 \caption{The planned score, daily. Each value uses the previous 252 days. The alarm level is the 95th percentile of the shaded calibration period.}
 \label{fig:timeline}
 \end{figure*}
@@ -154,7 +146,7 @@ regime. The two covariances are then equal in truth. Table~\ref{tab:registered} 
 is constant by construction (see text), so $R^2$ is 0.69 and not the 0.72 reported by the original code.\end{minipage}
 \end{table*}
 
-Neither rule works. Shuffled data pass the first one 87\% of the time. Estimation noise in $\hat S$ is not explained by same-day statistics, so an $R^2$ below 0.9
+Neither rule works (Fig.~\ref{fig:summary}(b)). Shuffled data pass the first one 87\% of the time. Estimation noise in $\hat S$ is not explained by same-day statistics, so an $R^2$ below 0.9
 says nothing about markets. Shuffled data also fail the second one 67\% of the time, and their false-alarm rate reaches the real one or more in 45\% of draws. The cause is
 overlap. The 252-day windows ending in 2013--2014 cover three years of data, so at most three of them share no days, and a 95th percentile cannot be learned from three observations.
 
@@ -194,15 +186,8 @@ persistent direction is then added with Theorem~\ref{thm:free}, which leaves the
 \begin{minipage}{\columnwidth}\footnotesize True difference is $\off(S)-\off(\Gamma)$. Simulated volatility clusters, rises after losses and has fat tails. Within each kind of data the same-day covariance is the same in every row.\end{minipage}
 \end{table}
 
-\paragraph{Result.} The 18 separate windows from August 2007 to December 2024 give an average difference of 0.037. The flipped copies average 0.028, with 95\% of them between 0.008 and 0.048 (Figure~\ref{fig:summary}). The $p$-value is 0.19. One window of 18 is
+\paragraph{Result.} The 18 separate windows from August 2007 to December 2024 give an average difference of 0.037. The flipped copies average 0.028, with 95\% of them between 0.008 and 0.048 (Fig.~\ref{fig:summary}(c)). The $p$-value is 0.19. One window of 18 is
 below 0.05 on its own, which is what chance produces. Table~\ref{tab:test} shows that the answer does not depend on where windows start, on the two crisis windows or on the ridge penalty.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.94\textwidth]{summary.pdf}
-\caption{Left: the planned false-alarm rule applied to 1{,}000 shuffled copies of the data. Right: the sign-flip test. Grey bars hold 95\% of the flipped copies for that window.}
-\label{fig:summary}
-\end{figure*}
 
 \begin{table}[t]
 \centering\setlength{\tabcolsep}{3pt}
@@ -231,6 +216,7 @@ difference of 0.04 almost every time, so a link that large is unlikely. One of 0
 
 Two lessons carry over to other work with rolling windows. A percentile taken from overlapping windows is not a threshold, because the windows are nearly the same observation. And a statistic that
 same-day covariance fails to explain may simply be noisy. Shuffling the days or flipping their signs shows how large that noise is, at the cost of a few lines of code.
+The planned score did not warn of any crisis and should not be used as an alarm.
 
 \section{Limitations}\label{sec:limits}
 
@@ -242,18 +228,17 @@ same-day covariance fails to explain may simply be noisy. Shuffling the days or 
 \item Nothing here is a trading signal, and no trading result is claimed.
 \end{enumerate}
 
-\section{Conclusion}\label{sec:conclusion}
-
-Same-day covariance says nothing about long-run covariance, so a hidden link between markets is possible in principle. In 18 years of daily U.S. data I cannot distinguish one from noise. The planned
-measure did not warn of any crisis and should not be used as an alarm.
-
-\section*{Reproducibility}
+\section*{Data and code}
 Code, the original plan, saved results and the scripts that rebuild each table and figure are at
-\url{https://github.com/tanish88f/zero-frequency-geometry}. Prices are not redistributed. A script downloads them.
+\href{https://github.com/tanish88f/zero-frequency-geometry}{github.com/tanish88f/zero-frequency-geometry} and archived at
+\href{https://doi.org/10.6084/m9.figshare.35469001}{doi.org/10.6084/m9.figshare.35469001}. Prices come from Yahoo Finance and are not redistributed. A script downloads them.
 
 \section*{Use of AI tools}
 The author used AI tools under their direction in conducting the research and preparing this manuscript. The author takes
 responsibility for the work and its conclusions.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
 
 \appendix
 \section{Proofs}\label{app:proofs}
@@ -293,6 +278,4 @@ Volatility: VIX, VVIX, VIX3M and VXN. A gap of one day is filled with the last v
 \item More corporate bond funds were listed as fallbacks, because some were not available for the whole period.
 \end{enumerate}
 
-\bibliographystyle{plainnat}
-\bibliography{refs}
 \end{document}
