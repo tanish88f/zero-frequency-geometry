@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper and the software release."
+title: "Zero-Frequency Geometry as a Hidden Dimension of Systemic Risk: A Theorem and a Failed Test"
+type: software
+version: "1.0"
+authors:
+  - given-names: "Tanish"
+    family-names: "Singh"
+    affiliation: "Iowa State University"
+    orcid: "https://orcid.org/0009-0004-4755-6169"
+license: MIT
+repository-code: "https://github.com/tanish88f/zero-frequency-geometry"
+keywords:
+  - systemic risk
+  - long-run covariance
+  - spectral density at frequency zero
+  - wild bootstrap
+  - negative results
+abstract: >-
+  Code, saved results and paper on whether markets share long-run covariance that same-day covariance cannot show,
+  with a proof that the two are unrestricted by each other and a failed test on U.S. data from 2007 to 2024.

@@ -1,0 +1,42 @@
+{
+  "draws": 9999,
+  "seed": 20261222,
+  "first_day": "2007-08-08",
+  "last_day": "2024-12-31",
+  "main": {
+    "windows": 18,
+    "excess": 0.0372,
+    "noise": 0.0282,
+    "noise_low": 0.0079,
+    "noise_high": 0.048,
+    "p": 0.1938,
+    "windows_below_0.05": 1
+  },
+  "checks": {
+    "overlapping windows, one every 63 days": {
+      "excess": 0.0414,
+      "noise": 0.0295,
+      "p": 0.113
+    },
+    "without the 2008 and 2020 windows": {
+      "excess": 0.0348,
+      "noise": 0.0231,
+      "p": 0.122
+    },
+    "ridge 0.03": {
+      "excess": 0.0365,
+      "noise": 0.0274,
+      "p": 0.204
+    },
+    "ridge 0.1": {
+      "excess": 0.0338,
+      "noise": 0.0247,
+      "p": 0.1905
+    },
+    "ridge 0.3": {
+      "excess": 0.0276,
+      "noise": 0.0194,
+      "p": 0.2055
+    }
+  }
+}

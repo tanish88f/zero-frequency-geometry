@@ -1,0 +1,13 @@
+yesterday,today,correlation,p,p_holm
+equities,credit,0.1015,0.026,0.26
+equities,rates,0.0535,0.0265,0.26
+equities,volatility,0.0803,0.027,0.26
+credit,equities,0.0099,0.8535,0.8535
+credit,rates,0.043,0.1505,0.7525
+credit,volatility,0.0337,0.421,0.842
+rates,equities,0.038,0.0925,0.555
+rates,credit,0.0467,0.174,0.7525
+rates,volatility,-0.0416,0.0495,0.3465
+volatility,equities,0.0427,0.2345,0.7525
+volatility,credit,-0.0779,0.0165,0.1815
+volatility,rates,-0.067,0.0055,0.066

@@ -1,0 +1,7 @@
+pair,excess,noise,p,p_holm
+equities-credit,0.0348,0.0182,0.0246,0.123
+equities-rates,0.0283,0.0239,0.2721,1.0
+equities-volatility,-0.0018,0.0095,0.8462,1.0
+credit-rates,0.0309,0.0106,0.0051,0.0306
+credit-volatility,0.0157,0.0136,0.4182,1.0
+rates-volatility,0.0201,0.0222,0.5804,1.0

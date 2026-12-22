@@ -1,0 +1,54 @@
+{
+  "seed": 20261222,
+  "sign_flips": 99,
+  "test": [
+    {
+      "a": 0.0,
+      "volatility": "constant, Gaussian",
+      "true_excess": -0.0,
+      "reject_5pct": 0.04,
+      "replications": 400
+    },
+    {
+      "a": 0.0,
+      "volatility": "clustered, asymmetric, fat-tailed",
+      "true_excess": -0.0,
+      "reject_5pct": 0.0525,
+      "replications": 400
+    },
+    {
+      "a": 0.05,
+      "volatility": "clustered, asymmetric, fat-tailed",
+      "true_excess": 0.0368,
+      "reject_5pct": 0.835,
+      "replications": 200
+    },
+    {
+      "a": 0.1,
+      "volatility": "clustered, asymmetric, fat-tailed",
+      "true_excess": 0.0729,
+      "reject_5pct": 1.0,
+      "replications": 200
+    },
+    {
+      "a": 0.15,
+      "volatility": "clustered, asymmetric, fat-tailed",
+      "true_excess": 0.1078,
+      "reject_5pct": 1.0,
+      "replications": 200
+    },
+    {
+      "a": 0.2,
+      "volatility": "clustered, asymmetric, fat-tailed",
+      "true_excess": 0.1412,
+      "reject_5pct": 1.0,
+      "replications": 200
+    }
+  ],
+  "noise_floor": {
+    "same_day": 0.0334,
+    "long_run": 0.094,
+    "formula_same_day": 0.0339,
+    "formula_long_run": 0.0952
+  }
+}

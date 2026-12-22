@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "tag": "REAL",
+    "c_star": 0.01,
+    "ridge_selection": {
+      "0.01": {
+        "abs_resid_autocorr_lag1": 0.714378,
+        "calm_R2": 0.809862
+      },
+      "0.03": {
+        "abs_resid_autocorr_lag1": 0.717306,
+        "calm_R2": 0.818285
+      },
+      "0.1": {
+        "abs_resid_autocorr_lag1": 0.725765,
+        "calm_R2": 0.835089
+      },
+      "0.3": {
+        "abs_resid_autocorr_lag1": 0.737241,
+        "calm_R2": 0.864249
+      },
+      "1.0": {
+        "abs_resid_autocorr_lag1": 0.746491,
+        "calm_R2": 0.915077
+      }
+    },
+    "W": 252,
+    "n_factors": 12,
+    "input_series": 25,
+    "clean_sample_start": "2007-04-12",
+    "clean_sample_end": "2024-12-31",
+    "layer_input_counts": {
+      "E": 13,
+      "C": 4,
+      "R": 4,
+      "V": 4
+    },
+    "calib": [
+      "2013-01-01",
+      "2014-12-31"
+    ],
+    "holdout": [
+      "2007-01-01",
+      "2024-12-31"
+    ],
+    "excluded_series_gt_5pct_missing": [],
+    "controls_used": [
+      "offmass_G",
+      "avg_corr",
+      "PC1_share",
+      "realized_vol",
+      "CTRL_VIX_LEVEL",
+      "CTRL_MOVE_LEVEL",
+      "CTRL_CREDIT_LEVEL"
+    ]
+  },
+  "test1_nonvacuous": {
+    "R2_offmassS_on_controls": 0.723,
+    "residual_std": 0.0138,
+    "interpretation": "R2 well below 1 and stable residual => non-redundant; R2~1 => KILL"
+  },
+  "thresholds": {
+    "resid_offmassS_95": 0.0186,
+    "HS_high_95": 1.212,
+    "margin_thin_10": 0.6839
+  },
+  "test2_calm_FP": {
+    "per_window": [
+      0.018,
+      0.505,
+      0.0
+    ],
+    "mean": 0.174,
+    "target": "<0.05"
+  },
+  "test345_crises": {
+    "GFC_2008": {
+      "pre_event_HS_max": -0.83,
+      "pre_event_HS_frac_high": 0.0,
+      "coincident_HS_max": 2.38,
+      "coincident_offmassS": 0.464
+    },
+    "Volmageddon": {
+      "pre_event_HS_max": 1.14,
+      "pre_event_HS_frac_high": 0.0,
+      "coincident_HS_max": 2.18,
+      "coincident_offmassS": 0.502
+    },
+    "COVID": {
+      "pre_event_HS_max": 0.62,
+      "pre_event_HS_frac_high": 0.0,
+      "coincident_HS_max": 5.67,
+      "coincident_offmassS": 0.727
+    },
+    "Rates_2022": {
+      "pre_event_HS_max": -2.24,
+      "pre_event_HS_frac_high": 0.0,
+      "coincident_HS_max": -1.82,
+      "coincident_offmassS": 0.45
+    }
+  },
+  "test4_COVID_note": "success = NO sustained pre-event HS before COVID; coincident spike allowed",
+  "test6_baseline_corr": {
+    "offmass_G": -0.435,
+    "avg_corr": -0.276,
+    "PC1_share": -0.052,
+    "realized_vol": 0.202,
+    "erank_ratio": 0.537,
+    "CTRL_VIX_LEVEL": -0.12,
+    "CTRL_MOVE_LEVEL": -0.343,
+    "CTRL_CREDIT_LEVEL": -0.187
+  },
+  "go_nogo": {
+    "decision": "RED",
+    "nonvacuous": true,
+    "calm_controlled": false,
+    "covid_negative_control_clean": true,
+    "note": "real-data verdict under the frozen Stage-4A protocol"
+  }
+}

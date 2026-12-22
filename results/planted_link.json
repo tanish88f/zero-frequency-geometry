@@ -1,0 +1,36 @@
+{
+  "seed": 20261222,
+  "sign_flips": 99,
+  "test": [
+    {
+      "a": 0.0,
+      "true_excess": 0.0,
+      "reject_5pct": 0.05,
+      "replications": 200
+    },
+    {
+      "a": 0.15,
+      "true_excess": 0.0071,
+      "reject_5pct": 0.2,
+      "replications": 200
+    },
+    {
+      "a": 0.3,
+      "true_excess": 0.0232,
+      "reject_5pct": 0.675,
+      "replications": 200
+    },
+    {
+      "a": 0.4,
+      "true_excess": 0.0417,
+      "reject_5pct": 0.965,
+      "replications": 200
+    },
+    {
+      "a": 0.5,
+      "true_excess": 0.0691,
+      "reject_5pct": 1.0,
+      "replications": 200
+    }
+  ]
+}

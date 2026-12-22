@@ -1,0 +1,56 @@
+{
+  "step_days": 5,
+  "draws": 1000,
+  "seed": 20261222,
+  "real_daily_windows": {
+    "r2": 0.6945,
+    "residual_sd": 0.0144,
+    "false_alarm_mean": 0.1745,
+    "false_alarm_1": 0.0183,
+    "false_alarm_2": 0.5051,
+    "false_alarm_3": 0.0
+  },
+  "real_same_step": {
+    "r2": 0.6769,
+    "residual_sd": 0.0149,
+    "false_alarm_mean": 0.1781,
+    "false_alarm_1": 0.0092,
+    "false_alarm_2": 0.525,
+    "false_alarm_3": 0.0
+  },
+  "shuffled_percentiles_5_50_95": {
+    "r2": [
+      0.3726,
+      0.7568,
+      0.9319
+    ],
+    "residual_sd": [
+      0.0084,
+      0.0128,
+      0.0212
+    ],
+    "false_alarm_mean": [
+      0.0,
+      0.1438,
+      0.6218
+    ],
+    "false_alarm_1": [
+      0.0,
+      0.1009,
+      0.6606
+    ],
+    "false_alarm_2": [
+      0.0,
+      0.0,
+      0.925
+    ],
+    "false_alarm_3": [
+      0.0,
+      0.0351,
+      0.807
+    ]
+  },
+  "shuffled_passes_first_test": 0.874,
+  "shuffled_fails_false_alarm_rule": 0.667,
+  "shuffled_false_alarm_at_least_real": 0.45
+}
