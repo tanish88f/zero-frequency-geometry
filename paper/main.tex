@@ -46,10 +46,24 @@ Section~\ref{sec:first} reports that result and shows that the plan's rules coul
 test that can. It finds no reliable excess.
 
 \begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figs/idea.pdf}
+\caption{Theorem~\ref{thm:free} for two markets. Three first-order vector autoregressions, one in each column, share the same-day covariance, with unit
+variances and correlation $0.3$, and have long-run variances of $4$ with correlations $0.9$, $0.3$ and $-0.6$. (a) $500$ simulated days of each, from the
+same random draws, with the $95\%$ ellipse of the same-day law, which is the same in all three. (b) Exact $95\%$ ellipses of the covariance of $h$-day
+sums divided by $h$: $h=1$ (black), then $5$, $20$ and the limit $h\to\infty$ (filled), in darkening colour. (c) Running sums of the two simulated
+markets. (d) The exact correlation of $h$-day sums against $h$; dots mark $h=5$ and $20$, dashed lines the limits.}
+\label{fig:idea}
+\end{figure*}
+
+\begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/summary.pdf}
-\caption{The main results. (a) Theorem~\ref{thm:free} for two markets. Three models have the same covariance on any single day, with correlation $0.3$, and their correlations
-over longer return intervals go to $0.9$, $0.3$ and $-0.6$. (b) False alarms of the planned test on $1{,}000$ shuffled copies of the data, in which there is nothing to find. (c)
-The sign-flip test in 18 separate one-year windows. Grey bars hold 95\% of the copies with flipped signs.}
+\caption{The main results. (a) Cross-layer shares that estimation noise alone produces when there is no link, against the window length: the first-order
+formulas of Section~\ref{sec:data} for the $N=12$ components and $106$ cross-layer entries, with the simulated values at $252$ days (dots). (b) The first two
+planned rules on $1{,}000$ shuffled copies of the data, in which there is nothing to find (dots), and on the real data with the same five-day spacing of
+windows (diamond). Copies in the green region pass both rules. The histogram shows the false-alarm rates. (c) The sign-flip test in 18 separate one-year
+windows and, at right, for their mean. Grey bars hold 95\% of the copies with flipped signs and grey ticks mark their mean. (d) Rejection rate of the
+sign-flip test against the true difference, in simulated panels with clustered volatility (squares) and with a link planted in real returns (circles). The
+vertical line is the measured difference minus the mean from noise.}
 \label{fig:summary}
 \end{figure*}
 
@@ -83,7 +97,7 @@ B=(P-I)(P+I)^{-1},\qquad P=\Gamma^{-1/2}S\,\Gamma^{-1/2}.
 \end{theorem}
 
 With Gaussian innovations, $X_t$ is normal with covariance $\Gamma$ whatever $S$ is. Every feature of the distribution of a single day's returns is then the same: volatilities, correlations,
-principal components and the absorption ratio. Fig.~\ref{fig:summary}(a) shows three such models with two series. The proof is short (Appendix~\ref{app:proofs}), and I claim no novelty for the algebra.
+principal components and the absorption ratio. Fig.~\ref{fig:idea} shows three such models with two series. The proof is short (Appendix~\ref{app:proofs}), and I claim no novelty for the algebra.
 
 Now group the $N$ variables into $K$ layers, here the four markets. Write $M_{ij}$ for the block of a matrix $M$ between layers $i$ and $j$, and define its cross-layer share
 \[
@@ -127,7 +141,10 @@ Covid or the 2022 rate rises (Fig.~\ref{fig:timeline}). It rose at the time of t
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/timeline.pdf}
-\caption{The planned score, daily. Each value uses the previous 252 days. The alarm level is the 95th percentile of the shaded calibration period.}
+\caption{The planned score, daily. Each value uses the previous 252 days; dotted lines mark the four crises. (a) The two shares behind the score,
+long-run and same-day cross-layer, as the planned code computes them. The fill is blue where the long-run share is higher and orange where it is lower;
+the long-run share is also the noisier estimate (Section~\ref{sec:data}). (b) The score, the standardized long-run share minus the standardized same-day
+share. The alarm level (dashed) is the 95th percentile of the shaded calibration period, and days above it are filled.}
 \label{fig:timeline}
 \end{figure*}
 
