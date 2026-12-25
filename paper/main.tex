@@ -7,25 +7,25 @@
 \title{Zero-Frequency Geometry as a Hidden Dimension of Systemic Risk:\\ A Theorem and a Failed Test}
 \author{Tanish Singh}
 \affiliation{Iowa State University\\[3pt]{\normalsize ORCID: \href{https://orcid.org/0009-0004-4755-6169}{0009-0004-4755-6169}\quad \href{mailto:tanish48@proton.me}{tanish48@proton.me}}}
-\date{Working paper, version 1.1, December 2026}
+\date{Working paper, version 2.0, December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Most measures of systemic risk start from the covariance of returns on the same day. Markets can also be linked through the way
-moves build up over days, and that link lives in the long-run covariance. I show that the same-day covariance puts no
-restriction on the long-run one: any two positive definite matrices are the same-day and long-run covariance of some stationary first-order
-vector autoregression. A long-run link between markets can therefore be invisible to every same-day statistic. Whether real markets
-contain one is an empirical question. I put it to 25 daily series on U.S. equities, credit, interest rates and volatility from 2007 to 2024.
-A test planned in advance failed: it raised false alarms in 17\% of calm windows against a limit of 5\%, and gave no
-early signal before any of four crises. Running the same test on shuffled data shows that it was badly designed, because it fails two times
-in three when nothing is there. A second test, which flips the sign of whole days, repairs this. The share of long-run covariance
-that lies between markets exceeds the same-day share by 0.037 on average, of which noise alone explains 0.028 ($p=0.19$). The
-hidden dimension exists in theory. These data do not show it.
+Two markets can look weakly related day by day and still move together over months, because a move in one reaches the other over several days.
+For a first-order vector autoregression, how far the long run can differ from a single day depends on one number, the predictability
+$\rho$: the largest correlation between the return of any portfolio today and that of any portfolio yesterday. The long-run covariance lies between
+$(1-\rho)/(1+\rho)$ and $(1+\rho)/(1-\rho)$ times the same-day covariance, and models with predictability at most $\rho$ reach every matrix in this range. Without a limit on $\rho$ the
+same-day covariance says nothing about the long run. The range gives bounds on long-run correlations, hedge ratios and the share of
+long-run covariance that lies between markets, and it has a sharp version for every return horizon. I then ask whether 25 daily series on U.S.\
+equities, credit, interest rates and volatility from 2007 to 2024 contain such a link. Their estimated predictability, biased upward by noise,
+rules little out. A test planned in advance failed: its false-alarm rate averaged 17\% over three calm periods, against a limit of 5\%. A second test, chosen
+afterwards, flips the signs of whole days. It finds an excess share between markets of 0.037, of which noise alone explains 0.028 ($p=0.19$). A hidden long-run
+link is possible in theory. These data do not show one.
 \end{abstract}
 \begin{keywords}
-systemic risk; long-run covariance; spectral density at frequency zero; principal components; wild bootstrap; rolling windows; negative results
+systemic risk; long-run covariance; spectral density at frequency zero; predictability; variance ratios; wild bootstrap; negative results
 \end{keywords}
 \jel{C12; C32; C58; G01}
 
@@ -33,81 +33,230 @@ systemic risk; long-run covariance; spectral density at frequency zero; principa
 
 Measures of systemic risk often ask how much markets move together. The absorption ratio of \citet{KritzmanLiPageRigobon2011}, average correlation
 and the leading principal component all answer from the covariance of returns on the same day. Suppose instead that a move in credit reaches
-equities over the following days. The same-day covariance may not change at all, while the covariance of weekly or monthly returns does.
-The quantity that sums these delayed effects is the long-run covariance, the spectral density at frequency zero up to a constant.
+equities over the following days. The same-day covariance need not change, while the covariance of weekly or monthly returns does. The quantity
+that adds up these delayed effects is the long-run covariance $S$, the spectral density at frequency zero up to a constant. The question here is
+how far it can be from the same-day covariance $\Gamma$.
 
-\paragraph{What is proved.} The same-day covariance reveals nothing about the long-run one. Any two positive definite matrices can be the same-day and
-the long-run covariance of one stationary model (Theorem~\ref{thm:free}), so a hidden link can take any size up to a stated limit
-(Corollary~\ref{cor:range}). Flipping the sign of whole days gives a test for such a link that holds everything about the same day fixed (Proposition~\ref{prop:sign}).
+\paragraph{The answer.} For a first-order vector autoregression it depends on one number. Call the \emph{predictability} $\rho$ the largest
+correlation between the return of any portfolio today and the return of any portfolio yesterday. Then every portfolio's long-run variance lies
+between $(1-\rho)/(1+\rho)$ and $(1+\rho)/(1-\rho)$ times its daily variance, and every positive definite matrix inside this range is the
+long-run covariance of a model with predictability at most $\rho$ (Theorem~\ref{thm:main}). Take two series with a daily correlation of $0.3$. A predictability of $0.1$
+allows long-run correlations from $0.11$ to $0.47$, and a predictability of $0.5$ from $-0.66$ to $0.89$. With no limit on $\rho$, any long-run
+covariance is possible whatever the same-day one is (Corollary~\ref{cor:free}).
 
-\paragraph{What the data show.} Fig.~\ref{fig:summary} gives the main results. Do U.S.\ equities, credit, interest rates and volatility share more long-run covariance than their same-day
-covariance shows? A plan written before the data were run set out a statistic, its pass marks and what would end the project. The statistic failed.
-Section~\ref{sec:first} reports that result and shows that the plan's rules could not have separated a real effect from noise. Section~\ref{sec:second} gives a
-test that can. It finds no reliable excess.
+\paragraph{What follows.} The same range bounds long-run correlations (Corollary~\ref{cor:corr}), the share of long-run covariance that lies
+between markets (Corollary~\ref{cor:share}) and hedge ratios (Corollary~\ref{cor:hedge}). Theorem~\ref{thm:horizon} gives the sharp bounds at
+every return horizon, and Proposition~\ref{prop:blocks} covers longer memory. Fig.~\ref{fig:principle} shows the bounds, and
+Table~\ref{tab:known} separates what is added here from what was known.
+
+\paragraph{What the data show.} The empirical question is whether U.S.\ equities, credit, interest rates and volatility share more long-run
+covariance than their same-day covariance shows. For these series the theorem cannot rule such a link out (Section~\ref{sec:rho}). A plan written before
+the data were run set out a statistic, its pass marks and what would end the project. The statistic failed, and it usually fails on shuffled data
+as well (Section~\ref{sec:first}). A test that flips the sign of whole days keeps every same-day second moment fixed (Proposition~\ref{prop:sign}). It
+finds no reliable excess (Section~\ref{sec:second}, Fig.~\ref{fig:summary}).
 
 \begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{figs/idea.pdf}
-\caption{Theorem~\ref{thm:free} for two markets. Three first-order vector autoregressions, one in each column, share the same-day covariance, with unit
-variances and correlation $0.3$, and have long-run variances of $4$ with correlations $0.9$, $0.3$ and $-0.6$. (a) $500$ simulated days of each, from the
-same random draws, with the $95\%$ ellipse of the same-day law, which is the same in all three. (b) Exact $95\%$ ellipses of the covariance of $h$-day
-sums divided by $h$: $h=1$ (black), then $5$, $20$ and the limit $h\to\infty$ (filled), in darkening colour. (c) Running sums of the two simulated
-markets. (d) The exact correlation of $h$-day sums against $h$; dots mark $h=5$ and $20$, dashed lines the limits.}
-\label{fig:idea}
+\includegraphics[width=\textwidth]{figs/principle.pdf}
+\caption{What one day leaves open about the long run. (a) Two series with unit daily variance, daily correlation $0.3$ and predictability
+$\rho=1/3$. A covariance matrix $M$ is drawn as the ellipse $x^\top M^{-1}x=1$: the daily $\Gamma$ (black), the bounds $\Gamma/2$ and $2\Gamma$ of
+Theorem~\ref{thm:main} (orange) and the long-run $S$ of random autoregressions with this $\Gamma$ and this predictability (light blue). The two
+dark blue ellipses are the models with the highest and the lowest long-run correlation; each touches both bounds. (b) The range of long-run
+correlation open to a given daily correlation, for three values of $\rho$ (Corollary~\ref{cor:corr}). (c) The smallest and largest variance of
+$h$-day returns per day, as multiples of the daily variance, for the same values of $\rho$ (Theorem~\ref{thm:horizon}). Dotted lines are the
+limits for large $h$.}
+\label{fig:principle}
 \end{figure*}
 
-\begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{figs/summary.pdf}
-\caption{The main results. (a) Cross-layer shares that estimation noise alone produces when there is no link, against the window length: the first-order
-formulas of Section~\ref{sec:data} for the $N=12$ components and $106$ cross-layer entries, with the simulated values at $252$ days (dots). (b) The first two
-planned rules on $1{,}000$ shuffled copies of the data, in which there is nothing to find (dots), and on the real data with the same five-day spacing of
-windows (diamond). Copies in the green region pass both rules. The histogram shows the false-alarm rates. (c) The sign-flip test in 18 separate one-year
-windows and, at right, for their mean. Grey bars hold 95\% of the copies with flipped signs and grey ticks mark their mean. (d) Rejection rate of the
-sign-flip test against the true difference, in simulated panels with clustered volatility (squares) and with a link planted in real returns (circles). The
-vertical line is the measured difference minus the mean from noise.}
-\label{fig:summary}
-\end{figure*}
-
-\paragraph{Related work.} The idea that dependence between markets differs by horizon is not new. \citet{Billio2012} measure connections through lagged
+\paragraph{Related work.} Dependence between markets is known to differ by horizon. \citet{Billio2012} measure connections through lagged
 effects, \citet{DieboldYilmaz2014} through forecast-error variances, and \citet{BarunikKrehlik2018} split those by frequency.
-\citet{BarigozziBrownlees2019} estimate networks from the long-run partial correlations of a vector autoregression, which is the closest relative of
-the object used here. \citet{Epps1979} showed that correlations rise with the return interval, and \citet{LoMacKinlay1990} that infrequent trading
-creates lead--lag effects between assets. What this paper adds is the exact statement of what same-day covariance leaves open, a
-measured noise floor, and a test that holds the same-day covariance fixed.
+\citet{BarigozziBrownlees2019} estimate networks from the long-run partial correlations of a vector autoregression. \citet{Epps1979} showed that
+correlations rise with the return interval, and \citet{LoMacKinlay1990} that infrequent trading creates lead--lag effects between assets.
+\citet{BoxTiao1977} rank linear combinations of series by how well their past predicts them, and \citet{LoMacKinlay1997} build the most
+predictable portfolios. The bounds below depend only on the best predicted combination.
 
-\section{What same-day covariance cannot see}\label{sec:theory}
+\begin{table}[t]
+\centering
+\caption{What was known and what is added here.}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\columnwidth}>{\raggedright\arraybackslash}p{0.49\columnwidth}@{}}
+\toprule
+Known before & Added here\\
+\midrule
+For functions of a Markov chain, the variance of a sum is bounded through the maximal correlation \citep{Peligrad2012} or, if the chain is
+reversible, the spectral gap \citep{Paulin2015}. &
+A direct proof with a linear $\rho$, the converse and the smallest predictability
+(Theorem~\ref{thm:main}).\\
+\addlinespace
+An analytic function of a contraction is bounded by its values on a disc \citep{vonNeumann1951}. &
+Sharp bounds at every return horizon (Theorem~\ref{thm:horizon}).\\
+\addlinespace
+A change of inner product can change the angle between two vectors only so far, with sharp bounds on both sides \citep{LinSinnamon2012}. &
+What this says about long-run correlations through $\rho$, and a limit on the share between markets (Corollaries~\ref{cor:corr} and~\ref{cor:share}).\\
+\addlinespace
+Portfolios can be ranked by their predictability \citep{BoxTiao1977,LoMacKinlay1997}. &
+The largest predictability also bounds how far hedge ratios move (Corollary~\ref{cor:hedge}).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{How far the long run can be from one day}\label{sec:theory}
 
 Let $X_t\in\R^N$ be stationary with mean zero and follow
-\[
-X_t=AX_{t-1}+\varepsilon_t,\qquad \rho(A)<1,
-\]
-where $\varepsilon_t$ is white noise with covariance $\Omega$ and $\rho$ is the spectral radius. Write $\Gamma=\E[X_tX_t^\top]$ for the same-day covariance. The long-run
-covariance is
-\[
+\begin{equation}\label{eq:var}
+X_t=AX_{t-1}+\varepsilon_t,
+\end{equation}
+where the eigenvalues of $A$ lie inside the unit circle and $\varepsilon_t$ is white noise with positive definite covariance $\Omega$. Write
+$\Gamma=\E[X_tX_t^\top]$ for the same-day covariance. The long-run covariance is
+\begin{equation}\label{eq:S}
 S=\sum_{h=-\infty}^{\infty}\E[X_tX_{t-h}^\top]=(I-A)^{-1}\,\Omega\,(I-A)^{-\top},
-\]
-which is the limit of $\Var(X_1+\dots+X_n)/n$. If $A=0$ then $S=\Gamma$.
+\end{equation}
+the limit of $\Var(X_1+\dots+X_n)/n$. The predictability of the model is
+\begin{equation}\label{eq:rho}
+\rho=\max_{u,w}\Corr(u^\top X_t,\;w^\top X_{t-1})=\lVert\Gamma^{-1/2}A\,\Gamma^{1/2}\rVert ,
+\end{equation}
+the largest canonical correlation between yesterday and today; $\lVert\cdot\rVert$ is the spectral norm. Its square is the largest $R^2$ with
+which yesterday's returns forecast a portfolio. It is below one because $\Omega$ is positive definite. For symmetric matrices, $M\preceq M'$ means
+that $M'-M$ is positive semidefinite.
 
-\begin{theorem}[Same-day covariance leaves the long run free]\label{thm:free}
-Let $\Gamma$ and $S$ be any two positive definite $N\times N$ matrices. There is a stationary first-order vector autoregression whose
-same-day covariance is $\Gamma$ and whose long-run covariance is $S$. One choice is
-\begin{gather*}
-A=\Gamma^{1/2}B\,\Gamma^{-1/2},\qquad \Omega=\Gamma^{1/2}(I-B^2)\Gamma^{1/2},\\
-B=(P-I)(P+I)^{-1},\qquad P=\Gamma^{-1/2}S\,\Gamma^{-1/2}.
-\end{gather*}
+\begin{theorem}[The long run, given one day]\label{thm:main}
+\begin{enumerate}[label=(\alph*)]
+\item In every model \eqref{eq:var} with predictability $\rho$,
+\begin{equation}\label{eq:bounds}
+\kappa^{-1}\,\Gamma\preceq S\preceq\kappa\,\Gamma,\qquad\kappa=\frac{1+\rho}{1-\rho}.
+\end{equation}
+\item Let $\Gamma$ and $S$ be positive definite and let $p_1,\dots,p_N$ be the eigenvalues of $P=\Gamma^{-1/2}S\,\Gamma^{-1/2}$. Some model
+\eqref{eq:var} has same-day covariance $\Gamma$ and long-run covariance $S$, and the smallest predictability of all such models is
+\[
+\rho_*=\max_i\frac{|p_i-1|}{p_i+1}.
+\]
+\item It is attained by $A=\Gamma^{1/2}B\,\Gamma^{-1/2}$ and $\Omega=\Gamma^{1/2}(I-B^2)\,\Gamma^{1/2}$ with $B=(P-I)(P+I)^{-1}$. This is the only
+time-reversible model (one with $A\Gamma$ symmetric) with these $\Gamma$ and $S$.
+\end{enumerate}
 \end{theorem}
 
-With Gaussian innovations, $X_t$ is normal with covariance $\Gamma$ whatever $S$ is. Every feature of the distribution of a single day's returns is then the same: volatilities, correlations,
-principal components and the absorption ratio. Fig.~\ref{fig:idea} shows three such models with two series. The proof is short (Appendix~\ref{app:proofs}), and I claim no novelty for the algebra.
+So the pairs $(\Gamma,S)$ that models with predictability at most $\rho$ can produce are exactly those in \eqref{eq:bounds}: the two inequalities
+say that every $p_i$ lies between $\kappa^{-1}$ and $\kappa$, which is $\rho_*\le\rho$.
 
-Now group the $N$ variables into $K$ layers, here the four markets. Write $M_{ij}$ for the block of a matrix $M$ between layers $i$ and $j$, and define its cross-layer share
-\[
-\off(M)=\frac{\sum_{i\ne j}\|M_{ij}\|_F^2}{\sum_{i,j}\|M_{ij}\|_F^2}.
-\]
+\begin{proof}
+(a) Put $K=\Gamma^{-1/2}A\,\Gamma^{1/2}$, so $\lVert K\rVert=\rho$. Stationarity gives $\Gamma=A\Gamma A^\top+\Omega$, hence
+$\Gamma^{-1/2}\Omega\,\Gamma^{-1/2}=I-KK^\top$, and \eqref{eq:S} becomes
+\begin{equation}\label{eq:P}
+P=(I-K)^{-1}(I-KK^\top)(I-K^\top)^{-1}.
+\end{equation}
+For $y\in\R^N$ let $z=(I-K^\top)^{-1}y$ and $w=K^\top z$. Then $y=z-w$, $|w|\le\rho|z|$ and
+$y^\top Py=|z|^2-|w|^2=(|z|-|w|)(|z|+|w|)$. The triangle inequality gives $|z|-|w|\le|y|\le|z|+|w|$, and
+$(|z|-|w|)/(|z|+|w|)\ge\kappa^{-1}$. Hence
+\begin{align*}
+y^\top Py&\ge\kappa^{-1}(|z|+|w|)^2\ge\kappa^{-1}|y|^2,\\
+y^\top Py&\le\kappa\,(|z|-|w|)^2\le\kappa\,|y|^2.
+\end{align*}
+(b), (c) The eigenvalues of $B$ are $(p_i-1)/(p_i+1)$. So $\lVert B\rVert=\rho_*<1$, $\Omega$ is positive definite and
+$\Gamma=A\Gamma A^\top+\Omega$, which makes $\Gamma$ the stationary covariance. Since $I-A=\Gamma^{1/2}(I-B)\,\Gamma^{-1/2}$, \eqref{eq:S} gives
+$S=\Gamma^{1/2}(I+B)(I-B)^{-1}\Gamma^{1/2}=\Gamma^{1/2}P\,\Gamma^{1/2}$. By (a), a model with predictability $\rho$ has every $p_i$ between
+$\kappa^{-1}$ and $\kappa$, so $\rho\ge\rho_*$. Finally, $A\Gamma=\Gamma^{1/2}B\,\Gamma^{1/2}$ is symmetric. Conversely, if $A\Gamma$ is symmetric
+then so is $K$, and \eqref{eq:P} reads $P=(I+K)(I-K)^{-1}$, which forces $K=B$.
+\end{proof}
 
-\begin{corollary}[Range of the hidden link]\label{cor:range}
-For positive definite $M$, $0\le\off(M)\le1-1/K$. For every $s\in[0,1-1/K)$ there are stationary models whose same-day covariance has no cross-layer
-part and whose long-run cross-layer share is $s$.
+By \eqref{eq:P}, $P$ is the symmetric part of $(I+K)(I-K)^{-1}$, so (a) is also an instance of von Neumann's inequality \citep{vonNeumann1951}.
+When $K$ is symmetric the argument is the classical one through the spectrum of a reversible chain \citep{Paulin2015}. With Gaussian noise
+$X_t$ is a Markov chain whose neighbouring states have maximal correlation $\rho$, by a theorem of Kolmogorov and Rozanov \citep[Section~7]{Bradley2005},
+so (a) also follows
+from \citet[Proposition~13]{Peligrad2012}. The proof above needs second moments only. I have not found (b) and (c) in the literature.
+
+\begin{corollary}[No limit without a limit on predictability]\label{cor:free}
+For any positive definite $\Gamma$ and $S$ there is a model \eqref{eq:var} with same-day covariance $\Gamma$ and long-run covariance $S$.
 \end{corollary}
+
+This is Theorem~\ref{thm:main}(b). With Gaussian noise, $X_t$ is normal with covariance $\Gamma$ whatever $S$ is, so every feature of one day's
+returns is the same: volatilities, correlations, principal components and the absorption ratio. None of them says anything about the long run
+unless something limits predictability.
+
+\subsection{What the bounds mean}
+
+\begin{corollary}[Long-run correlations]\label{cor:corr}
+Let $r$ be the same-day and $r_\infty$ the long-run correlation of two portfolios, neither a multiple of the other, in a model with predictability $\rho$. Then
+\[
+\bigl|\operatorname{artanh}r_\infty-\operatorname{artanh}r\bigr|\le2\operatorname{artanh}\rho,
+\]
+and both ends are attained by models with two series.
+\end{corollary}
+
+Equivalently, $r_\infty$ lies between $(r-q)/(1-rq)$ and $(r+q)/(1+rq)$ with $q=2\rho/(1+\rho^2)$. Two series that are uncorrelated on the same day
+can have any long-run correlation up to $q$ in size. This is the angle inequality of Lin and Sinnamon \citep[Theorem~3.1]{LinSinnamon2012}, a signed form of the generalized
+Wielandt inequality of Bauer and Householder, applied to the two inner products given by $\Gamma$ and $S$.
+Appendix~\ref{app:proofs} gives a direct proof.
+
+\begin{corollary}[Share between markets]\label{cor:share}
+Split the series into $K$ layers, write $M_{ij}$ for the block of $M$ between layers $i$ and $j$, and let
+\[
+\off(M)=\frac{\sum_{i\ne j}\lVert M_{ij}\rVert_F^2}{\sum_{i,j}\lVert M_{ij}\rVert_F^2}.
+\]
+Let $r_0$ be the largest same-day correlation between a portfolio of one layer and a portfolio of another, and
+$q=\tanh(\operatorname{artanh}r_0+2\operatorname{artanh}\rho)$. Then
+\[
+\off(S)\le\frac{(K-1)\,q^2}{1+(K-1)\,q^2}.
+\]
+The bound is attained for two layers of equal size with $r_0=0$. As $\rho\to1$ it tends to $1-1/K$, and every share below $1-1/K$ is reached by
+models whose same-day covariance has no part between layers.
+\end{corollary}
+
+\begin{corollary}[Hedge ratios]\label{cor:hedge}
+Take two portfolios $e$ and $b$ of a model with predictability $\rho$, say an equity and a bond position. Let $\beta_1=\Gamma_{eb}/\Gamma_{bb}$ be
+the same-day hedge ratio, $\beta_\infty=S_{eb}/S_{bb}$ the long-run one, $\sigma_b^2=\Gamma_{bb}$, and
+$\sigma_u^2=\Gamma_{ee}-\Gamma_{eb}^2/\Gamma_{bb}$ the variance of the part of $e$ that $b$ does not explain on the day. Then
+\[
+|\beta_\infty-\beta_1|\le\frac{\sigma_u}{\sigma_b}\,\frac{2\rho}{1-\rho^2},
+\]
+and equality is attained.
+\end{corollary}
+
+A predictability of $0.1$ therefore lets a hedge ratio move by $0.2$ times $\sigma_u/\sigma_b$ between one day and the long run.
+
+\subsection{Every horizon}
+
+Let $\Sigma_h=\Var(X_1+\dots+X_h)/h$ be the covariance of $h$-day returns per day, and let $F_h(z)=1+2\sum_{k=1}^{h-1}(1-k/h)\,z^k$.
+
+\begin{theorem}[Every horizon]\label{thm:horizon}
+In every model \eqref{eq:var} with predictability $\rho$, and for every $h\ge1$,
+\[
+m_h\,\Gamma\preceq\Sigma_h\preceq M_h\,\Gamma,\qquad m_h=\min_{|z|=\rho}\operatorname{Re}F_h(z),\quad M_h=F_h(\rho).
+\]
+Models with two series attain both constants. As $h\to\infty$ they tend to $\kappa^{-1}$ and $\kappa$.
+\end{theorem}
+
+\begin{proof}
+Adding up autocovariances gives $\Gamma^{-1/2}\Sigma_h\Gamma^{-1/2}=I+\sum_{k<h}(1-k/h)(K^k+K^{\top k})$, the symmetric part of $F_h(K)$. The
+polynomial $F_h-m_h$ has nonnegative real part on the circle $|z|=\rho$, hence on the disc it bounds, and $\lVert K\rVert=\rho$. By von Neumann's
+inequality \citep{vonNeumann1951} the symmetric part of $F_h(K)-m_hI$ is then positive semidefinite. The same holds for $M_h-F_h$. To attain the
+constants take $\Gamma=I$: $A=\rho I$ gives $M_h$, and $A=\rho R_\theta$, with $R_\theta$ the rotation of the plane by a minimizing angle $\theta$,
+gives $\Sigma_h=\operatorname{Re}F_h(\rho e^{i\theta})\,I=m_hI$.
+\end{proof}
+
+The lower constant is not always reached at $z=-\rho$. For $h=3$ and $\rho=0.9$ it is $0.127$, at an angle of $124$ degrees, while
+$F_3(-0.9)=0.34$. A negative real autocorrelation is therefore not the worst case for short-horizon variance.
+
+\subsection{Longer memory and what else is assumed}
+
+The bounds need the first-order form. Let $X_t=\tfrac12X_{t-2}+\varepsilon_t$: yesterday predicts nothing, yet the long-run variance is three times
+the daily one. Looking at blocks of days repairs this.
+
+\begin{proposition}[Longer memory]\label{prop:blocks}
+Let $X_t$ be a stable vector autoregression of order $p$ whose noise has positive definite covariance. For $m\ge p$ let $\rho_m$ be the largest
+canonical correlation between two adjacent blocks of $m$ days. Then $\rho_m<1$ and
+\[
+\frac{1-\rho_m}{1+\rho_m}\,\Sigma_m\preceq S\preceq\frac{1+\rho_m}{1-\rho_m}\,\Sigma_m .
+\]
+\end{proposition}
+\begin{proof}
+The blocks $Z_j=(X_{(j-1)m+1},\dots,X_{jm})$ follow a first-order autoregression with noise of full rank and predictability $\rho_m$. Apply
+Theorem~\ref{thm:main}(a) to $Z$ and evaluate it on $(w,\dots,w)$: the variance of $w^\top$ times a block sum is $m\,w^\top\Sigma_mw$, and its
+long-run variance per block is $m\,w^\top Sw$.
+\end{proof}
+
+In the example above $m=2$, $\rho_2=\tfrac12$ and $\Sigma_2=\Gamma$, so the upper bound $3\Gamma$ is exact. The other assumptions are also needed.
+If some portfolio can be forecast without error, $\rho=1$ and the bounds say nothing. All statements concern covariances only, not tails or the
+size of a single loss.
 
 \section{Data and estimator}\label{sec:data}
 
@@ -116,26 +265,55 @@ indices as daily changes. After cleaning it runs from April 2007 to December 202
 
 Each window has 252 days. Within it I standardize every series, keep the first four, three, three and two principal components of the four layers, and rescale
 each to unit variance, which gives $N=12$. I then fit $A$ by ridge regression with a small penalty and compute $\hat S$ from the fitted $\hat A$ and $\hat\Omega$. The penalty is $0.01$
-times the average variance, the value the plan's rule selected. Appendix~\ref{app:data} lists the series.
+times the average variance, the value the plan's rule selected. A fitted $\hat A$ with spectral radius above $0.98$ is scaled
+down to it; this happens in none of the 18 test windows and in 2 of the 4{,}368 daily windows. Appendix~\ref{app:data}
+lists the series.
 
-\paragraph{The noise floor.} Suppose the 12 components are independent of each other and over time. Both shares are then zero in truth. The estimates are not. Let $m$ be the number of
-cross-layer entries, here 106, and $q=m/W$ with $W=252$. An off-diagonal entry of $\hat\Gamma$ has variance about $1/W$. To first order
+\paragraph{The noise floor.} Suppose the 12 components are independent of each other and over time. Both shares are then zero in truth. The estimates are not. Let $n_c$ be the number of
+cross-layer entries, here 106, and $c=n_c/W$ with $W=252$. An off-diagonal entry of $\hat\Gamma$ has variance about $1/W$. To first order
 $\hat S\approx\hat\Gamma+\hat A+\hat A^\top$, whose entries have variance about $3/W$. So
 \[
-\off(\hat\Gamma)\approx\frac{q}{N+q}=0.034,\qquad \off(\hat S)\approx\frac{3q}{N+3q}=0.095 .
+\off(\hat\Gamma)\approx\frac{c}{N+c}=0.034,\qquad \off(\hat S)\approx\frac{3c}{N+3c}=0.095 .
 \]
 Simulation gives $0.033$ and $0.094$. A gap of $0.06$ between the two shares appears with nothing there to find, only because $\hat S$ is the noisier estimate. Any test
 has to allow for this.
 
+\section{How predictable are these series?}\label{sec:rho}
+
+Theorem~\ref{thm:main} turns a value of $\rho$ into limits on the long run. I estimated $\rho$ after the tests of the next two sections, so this
+section is post hoc. The estimate is the largest canonical correlation between one day and the next in the sample. It is biased upward, more
+with more series and fewer days, so Table~\ref{tab:rho} sets each value against the same statistic after the signs of whole days have been flipped
+at random, which removes every linear link between days and keeps the size of every return.
+
+\begin{table}[t]
+\centering
+\caption{Sample predictability, and the same statistic when whole days have random signs ($999$ copies): median and $95$th percentile. Windows are
+the 18 one-year windows used in the test.}
+\label{tab:rho}
+\small
+\input{tables/predictability}
+\end{table}
+
+A large part of each estimate is sampling noise. Over the whole period the 12 components give $\hat\rho=0.40$ against a median of $0.29$ with random
+signs, and the 25 series $0.47$ against $0.40$. Every whole-period estimate except the one for credit exceeds the $95$th percentile of its copies,
+and the Treasury funds stand furthest above their noise, $0.31$ against $0.10$. In one-year windows the median estimate is $0.51$, noise alone gives
+$0.46$, and 4 of 18 windows exceed their $95$th percentile. The data place $\rho$ above zero and do not pin it down.
+
+That is enough to say that the theorem rules little out. Even $\rho=0.2$, below most of the estimates, lets the long-run variance of a portfolio
+differ from its daily variance by a factor of $1.5$ either way, and lets two portfolios that are uncorrelated on the day have a long-run
+correlation of $0.38$. The share bound of Corollary~\ref{cor:share} says nothing here. Some portfolios of two markets are already correlated at
+$0.93$ on the same day (median window), and the bound, $0.747$, sits at its ceiling of $0.75$. Only a direct test can tell whether these markets
+have a hidden link.
+
 \section{The planned test and why it failed}\label{sec:first}
 
 \paragraph{The plan.} The plan was written on 8 June 2026 and the data were run on 10 June. It was not deposited in a public registry, so readers have only my files for the dates. Between those days I corrected the code where it did not follow the plan (Appendix~\ref{app:data}). The plan fixed two rules that could be passed or
-failed on calm data. First, in 2013--2014, regress $\off(\hat S)$ on same-day statistics. If they explain nearly all of it ($R^2$ of 0.9 or more in the code), the statistic is old
+failed on calm data. First, in 2013--2014, regress $\off(\hat S)$ on same-day statistics, with VIX, MOVE and credit levels as further controls (for credit, a ratio of bond-fund prices). If they explain nearly all of it ($R^2$ of 0.9 or more in the code), the statistic is old
 information and the project ends. Second, define the hidden-synchronization score as the standardized long-run share minus the standardized same-day share. Set an alarm
 level at its 95th percentile in 2013--2014. In three later calm periods it should be above that level less than 5\% of the time. A third rule required no alarm in the months before Covid.
 
 \paragraph{The result.} The first rule passed with $R^2=0.72$. The third passed. The second failed, with the score above the alarm level in 2\%, 51\% and 0\% of days in the three periods, 17\%
-on average. The plan's decision was to stop. The score also gave no early signal: it did not cross the alarm level in the four months before the Lehman failure, the February 2018 volatility spike,
+on average. The plan's decision was to stop. The score also gave no early signal: it did not cross the alarm level in the 120 days before the Lehman failure, the February 2018 volatility spike,
 Covid or the 2022 rate rises (Fig.~\ref{fig:timeline}). It rose at the time of the first three and not before.
 
 \begin{figure*}[t]
@@ -149,7 +327,7 @@ share. The alarm level (dashed) is the 95th percentile of the shaded calibration
 \end{figure*}
 
 \paragraph{What the rules do when nothing is there.} I shuffled the days at random 1{,}000 times and applied the same rules. Shuffling keeps each day's cross-section, and it removes all serial dependence and all changes of
-regime. The two covariances are then equal in truth. Table~\ref{tab:registered} compares the results.
+regime. The two covariances are then equal in truth. VIX, MOVE and the bond-fund ratio keep their real order. Table~\ref{tab:registered} compares the results.
 
 \begin{table*}[t]
 \centering
@@ -159,29 +337,29 @@ regime. The two covariances are then equal in truth. Table~\ref{tab:registered} 
 \input{tables/registered}
 
 \smallskip
-\begin{minipage}{0.8\textwidth}\footnotesize Shuffled copies use windows every five days. With that spacing the real figures are 0.68, 0.015 and 18\%. The regression here omits a control that
-is constant by construction (see text), so $R^2$ is 0.69 and not the 0.72 reported by the original code.\end{minipage}
+\begin{minipage}{0.8\textwidth}\footnotesize Shuffled copies use windows every five days. With that spacing the real figures are 0.68, 0.015 and 18\%. The regression here omits the mis-measured control
+described in the text; its $R^2$ is 0.69, against 0.72 in the planned run.\end{minipage}
 \end{table*}
 
 Neither rule works (Fig.~\ref{fig:summary}(b)). Shuffled data pass the first one 87\% of the time. Estimation noise in $\hat S$ is not explained by same-day statistics, so an $R^2$ below 0.9
-says nothing about markets. Shuffled data also fail the second one 67\% of the time, and their false-alarm rate reaches the real one or more in 45\% of draws. The cause is
-overlap. The 252-day windows ending in 2013--2014 cover three years of data, so at most three of them share no days, and a 95th percentile cannot be learned from three observations.
+says nothing about markets. Shuffled data also fail the second one 67\% of the time, and their false-alarm rate reaches the real one or more in 45\% of draws. There are two
+causes. The pass mark, 5\%, is the alarm level's own rate, so even an exact level would often fail. And the 252-day windows of 2013--2014, at most three of them disjoint, cannot fix a 95th percentile: shuffled copies exceed it 20\% of the time on average.
 
-So the plan's failure stands, and it is not evidence that calm markets carry hidden links. It is what the rule usually says about pure noise. The passed
-rule is not evidence either.
+So the plan's failure stands, and it is not evidence that calm markets carry hidden links. It is what the rule usually says about pure noise. The first
+rule's pass is not evidence either.
 
-One control was also idle. The plan listed realized volatility. The code measured it after standardizing the data, so it equals one in every window up to rounding of order $10^{-9}$. The regression
-used that rounding error with a coefficient of $-3\times10^{8}$, which raised $R^2$ by 0.03. No decision depends on it.
+One control was mis-measured. The code computed realized volatility after standardizing the data, so the control is one minus a term
+of order $10^{-9}$. The regression gave the control a coefficient of $-3\times10^{8}$ and gained 0.03 in $R^2$. No decision depends on it.
 
 \section{A test that holds same-day covariance fixed}\label{sec:second}
 
-The question is whether $\off(\hat S)-\off(\hat\Gamma)$ is larger than noise makes it. The right comparison keeps everything about the same day and removes only what links one day to
-the next. Multiply every return on day $t$ by a random sign $s_t=\pm1$, the same for all series. This is the wild bootstrap of \citet{Wu1986}, used for variance ratios by \citet{Kim2006}.
+The question is whether $\off(\hat S)-\off(\hat\Gamma)$ is larger than noise makes it. The right comparison keeps the second moments of each day and removes the serial
+correlation. Multiply every return on day $t$ by a random sign $s_t=\pm1$, the same for all series. This is the wild bootstrap of \citet{Wu1986}, used for variance ratios by \citet{Kim2006}.
 
 \begin{proposition}[Sign flips]\label{prop:sign}
 Compute second moments about zero.
-\begin{enumerate}[nosep,label=(\alph*)]
-\item Flipping signs of whole days leaves every $X_tX_t^\top$ unchanged. So $\hat\Gamma$, the principal components, $\off(\hat\Gamma)$ and the size of every daily move are the same in all flipped copies.
+\begin{enumerate}[label=(\alph*)]
+\item Flipping signs of whole days leaves every $X_tX_t^\top$ unchanged. Hence $\hat\Gamma$, the principal-component weights, $\off(\hat\Gamma)$ and the size of every daily move are the same in all flipped copies.
 \item If $(s_1X_1,\dots,s_TX_T)$ has the same law as $(X_1,\dots,X_T)$ for every choice of signs, the $p$-value $(1+\#\{\text{copies at least as large}\})/(1+\#\text{copies})$ is at most $\alpha$ with probability at most $\alpha$.
 \end{enumerate}
 \end{proposition}
@@ -189,22 +367,34 @@ Compute second moments about zero.
 The condition in (b) allows any pattern of volatility that does not depend on past signs. Equity volatility does depend on them, since it rises more after losses, so I check the size of the test by simulation. In
 Table~\ref{tab:simulation} the simulated data have a common volatility that clusters, reacts to losses and has fat tails. With no link it rejects 5\% of the time at a nominal 5\%.
 
-Real returns are harder than simulated ones, because a large part of their covariance is already shared across markets. So I also planted a link in the real data. Random signs first remove any existing serial link. A shared
-persistent direction is then added with Theorem~\ref{thm:free}, which leaves the same-day covariance of every window as it was. The test finds a true difference of 0.042 in 96\% of samples, 0.023 in 68\%, and 0.007 in only 20\%.
+Real returns are harder than simulated ones, because a large part of their covariance is already shared across markets. I therefore also planted a link in the real data. Random signs first remove any existing serial correlation. A shared
+persistent direction is then added with Theorem~\ref{thm:main}(c), which in the model leaves the same-day covariance of every window unchanged. The test finds a true difference of 0.042 in 96\% of samples, 0.023 in 68\%, and 0.007 in only 20\%. These three links have predictability $0.4$, $0.3$ and $0.15$.
 
 \begin{table}[t]
 \centering
-\caption{How often the sign-flip test rejects in simulated panels of 18 years.}
+\caption{How often the sign-flip test rejects on 18 one-year windows, in simulated data and in real returns with a planted link.}
 \label{tab:simulation}
 \small
 \input{tables/simulation}
 
 \smallskip
-\begin{minipage}{\columnwidth}\footnotesize True difference is $\off(S)-\off(\Gamma)$. Simulated volatility clusters, rises after losses and has fat tails. Within each kind of data the same-day covariance is the same in every row.\end{minipage}
+\begin{minipage}{\columnwidth}\footnotesize True difference is $\off(S)-\off(\Gamma)$. Where volatility clusters it also rises after losses, and shocks have fat tails. Within each kind of data the model's same-day covariance is the same in every row.\end{minipage}
 \end{table}
 
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figs/summary.pdf}
+\caption{The main results on data. (a) Cross-layer shares that estimation noise alone produces when there is no link, against the window length: the first-order
+formulas of Section~\ref{sec:data} for the $N=12$ components and $106$ cross-layer entries, with the simulated values at $252$ days (dots). (b) The first two
+planned rules on $1{,}000$ shuffled copies of the data, in which there is nothing to find (dots), and on the real data with the same five-day spacing of
+windows (diamond). Copies in the green region pass both rules. The histogram shows the false-alarm rates. (c) The sign-flip test in 18 separate one-year
+windows and, at right, for their mean. Grey bars hold 95\% of the copies with flipped signs and grey ticks mark their mean. (d) Rejection rate of the
+sign-flip test against the true difference, in simulated panels with clustered volatility (squares) and with a link planted in real returns (circles). The
+vertical line is the measured difference minus the mean from noise.}
+\label{fig:summary}
+\end{figure*}
+
 \paragraph{Result.} The 18 separate windows from August 2007 to December 2024 give an average difference of 0.037. The flipped copies average 0.028, with 95\% of them between 0.008 and 0.048 (Fig.~\ref{fig:summary}(c)). The $p$-value is 0.19. One window of 18 is
-below 0.05 on its own, which is what chance produces. Table~\ref{tab:test} shows that the answer does not depend on where windows start, on the two crisis windows or on the ridge penalty.
+below 0.05 on its own, which is what chance produces. Table~\ref{tab:test} shows much the same answer with overlapping windows, without the two crisis windows and with other ridge penalties.
 
 \begin{table}[t]
 \centering\setlength{\tabcolsep}{3pt}
@@ -228,18 +418,18 @@ also not conclusive: none of the 12 next-day correlations between the leading co
 
 \section{Discussion}\label{sec:discussion}
 
-Theorem~\ref{thm:free} says that a link of this kind could exist with no trace in any same-day measure. It does not say that one does. The data put a rough bound on it. The test finds a true
-difference of 0.04 almost every time, so a link that large is unlikely. One of 0.01, about the size of the measured excess over noise, would usually be missed.
+Theorem~\ref{thm:main} says that predictability limits the size of such a link, and that with Gaussian noise the link can leave no trace in any same-day measure. The estimates of $\rho$ do not limit it usefully. The test finds a planted link with a true
+difference of 0.04 almost every time, so a link of that kind and size is unlikely. One of 0.01, about the size of the measured excess over noise, would usually be missed.
 
-Two lessons carry over to other work with rolling windows. A percentile taken from overlapping windows is not a threshold, because the windows are nearly the same observation. And a statistic that
+Two lessons carry over to other work with rolling windows. A percentile taken from a few years of overlapping windows is a poor threshold, because neighbouring windows are nearly the same observation. And a statistic that
 same-day covariance fails to explain may simply be noisy. Shuffling the days or flipping their signs shows how large that noise is, at the cost of a few lines of code.
-The planned score did not warn of any crisis and should not be used as an alarm.
+The planned score warned of none of the four crises. Do not use it as an alarm.
 
 \section{Limitations}\label{sec:limits}
 
-\begin{enumerate}
-\item The sign-flip test and the pairs were chosen after the planned test, on the same data. They are not registered results.
-\item A first-order model fitted to one year of data may miss slower links.
+\begin{enumerate}[nosep]
+\item Every other analysis was chosen after the planned test, and those of market data reuse its data. None is a registered result.
+\item Theorem~\ref{thm:main} and the estimates of $\rho$ concern a first-order model. A first-order model fitted to one year of data may miss slower links, and I have not estimated the block version of Proposition~\ref{prop:blocks}.
 \item The data are fund prices and index levels from one vendor, not bond spreads or yields. Volatility indices and funds do not all close at the same time.
 \item The plan described the first rule only as an $R^2$ well below one. The cut-off of 0.9 was set in the code before the real run.
 \item Nothing here is a trading signal, and no trading result is claimed.
@@ -247,8 +437,9 @@ The planned score did not warn of any crisis and should not be used as an alarm.
 
 \section*{Data and code}
 Code, the original plan, saved results and the scripts that rebuild each table and figure are at
-\href{https://github.com/tanish88f/zero-frequency-geometry}{github.com/tanish88f/zero-frequency-geometry} and archived at
-\href{https://doi.org/10.6084/m9.figshare.35469001}{doi.org/10.6084/m9.figshare.35469001}. Prices come from Yahoo Finance and are not redistributed. A script downloads them.
+\href{https://github.com/tanish88f/zero-frequency-geometry}{github.com/tanish88f/zero-frequency-geometry} and the DOI
+\href{https://doi.org/10.6084/m9.figshare.35469001}{10.6084/m9.figshare.35469001} is reserved for an archived copy. Prices come from Yahoo Finance and are not redistributed. A script downloads them.
+The folder \texttt{lean/} checks in Lean 4 with Mathlib the bounds of Theorem~\ref{thm:main}(a), the statement that every matrix between them is reached with predictability at most $\rho$, Corollary~\ref{cor:free}, and the inequalities behind Corollaries~\ref{cor:corr} and~\ref{cor:hedge}. The other statements and the statistics are not formalized.
 
 \section*{Use of AI tools}
 The author used AI tools under their direction in conducting the research and preparing this manuscript. The author takes
@@ -260,20 +451,41 @@ responsibility for the work and its conclusions.
 \appendix
 \section{Proofs}\label{app:proofs}
 
-\begin{proof}[Proof of Theorem~\ref{thm:free}]
-$P$ is symmetric and positive definite. $B$ is a function of $P$, so it is symmetric, and its eigenvalues are $(p-1)/(p+1)$ for the eigenvalues $p>0$ of
-$P$. These lie in $(-1,1)$. Hence $\rho(A)=\rho(B)<1$ and $\Omega$ is positive definite. The stationary covariance is the unique solution of $\Gamma=A\Gamma A^\top+\Omega$, and
-$A\Gamma A^\top=\Gamma^{1/2}B^2\Gamma^{1/2}$, so it is the given $\Gamma$. Since $I-A=\Gamma^{1/2}(I-B)\Gamma^{-1/2}$ and $B$ is symmetric, the long-run covariance is
+\begin{proof}[Proof of Corollary~\ref{cor:corr}]
+Scale both portfolios to unit same-day variance, and let $s_1,s_2$ be their long-run variances, $x=r_\infty$ and $m=\sqrt{s_1s_2}$. By
+Theorem~\ref{thm:main}(a) the $2\times2$ matrices $\kappa\Gamma_2-S_2$ and $S_2-\kappa^{-1}\Gamma_2$ built from their covariances are positive
+semidefinite. Their determinants give
 \begin{align*}
-\Gamma^{1/2}&(I-B)^{-1}(I-B^2)(I-B)^{-1}\Gamma^{1/2}\\
-&=\Gamma^{1/2}(I+B)(I-B)^{-1}\Gamma^{1/2}=\Gamma^{1/2}P\,\Gamma^{1/2}=S.\qedhere
+|\kappa r-xm|&\le\sqrt{(\kappa-s_1)(\kappa-s_2)}\le\kappa-m,\\
+|xm-r/\kappa|&\le\sqrt{(s_1-\kappa^{-1})(s_2-\kappa^{-1})}\le m-\kappa^{-1},
 \end{align*}
+where the second steps use $2m\le s_1+s_2$. Together these say $(1-r)/\kappa\le m(1-x)\le\kappa(1-r)$ and
+$(1+r)/\kappa\le m(1+x)\le\kappa(1+r)$. Dividing one by the other removes $m$:
+\[
+\frac{1}{\kappa^2}\,\frac{1+r}{1-r}\le\frac{1+x}{1-x}\le\kappa^2\,\frac{1+r}{1-r},
+\]
+which is the claim. For equality give $P$ the eigenvalues $\kappa$ and $\kappa^{-1}$ on $(1,1)$ and $(1,-1)$ in Theorem~\ref{thm:main}(c), with
+$\Gamma$ the correlation matrix; swapping them gives the other end.
 \end{proof}
 
-\begin{proof}[Proof of Corollary~\ref{cor:range}]
-For a positive semidefinite matrix $\|M_{ij}\|_F^2\le\|M_{ii}\|_F\|M_{jj}\|_F$. Put $a_i=\|M_{ii}\|_F$ and $D=\sum_ia_i^2$. The off-diagonal blocks sum to at most
-$(\sum_ia_i)^2-D\le(K-1)D$, which gives the bound. For the second part take $\Gamma=I$ and $S_\lambda=(1-\lambda)I+\lambda N vv^\top$, where $v$ is a
-unit vector with weight $1/K$ on each layer. The share is continuous in $\lambda$, is $0$ at $\lambda=0$ and tends to $1-1/K$ as $\lambda\to1$. Apply Theorem~\ref{thm:free}.
+\begin{proof}[Proof of Corollary~\ref{cor:share}]
+A portfolio of layer $i$ and one of layer $j$ have same-day correlation at most $r_0$, so by Corollary~\ref{cor:corr} their long-run correlation
+is at most $q$. Hence $S_{ij}=S_{ii}^{1/2}CS_{jj}^{1/2}$ with $\lVert C\rVert\le q$, and
+$\lVert S_{ij}\rVert_F^2=\tr(C^\top S_{ii}CS_{jj})\le q^2\lVert S_{ii}\rVert_F\lVert S_{jj}\rVert_F$. With $a_i=\lVert S_{ii}\rVert_F$ and
+$D=\sum_ia_i^2$, the blocks between layers add up to at most $q^2\bigl((\sum_ia_i)^2-D\bigr)\le q^2(K-1)D$, which gives the bound. It is attained
+with two layers of equal size by $\Gamma=I$ and $S=\bigl(\begin{smallmatrix}cI&dI\\dI&cI\end{smallmatrix}\bigr)$, where
+$c=(1+\rho^2)/(1-\rho^2)$ and $d=2\rho/(1-\rho^2)$. For the last statement take $\Gamma=I$ and $S_\lambda=(1-\lambda)I+\lambda Nvv^\top$, with
+$v$ a unit vector carrying weight $1/K$ on each layer. Its share runs continuously from $0$ at $\lambda=0$ towards $1-1/K$ as $\lambda\to1$; apply
+Corollary~\ref{cor:free}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:hedge}]
+The portfolios $u=e-\beta_1b$ and $b$ are uncorrelated on the same day. For $u/\sigma_u$ and $b/\sigma_b$ the same-day covariance is the identity
+and the long-run covariance is a matrix $\bigl(\begin{smallmatrix}p&c\\c&s\end{smallmatrix}\bigr)$ with
+$\beta_\infty-\beta_1=(\sigma_u/\sigma_b)\,c/s$. By Theorem~\ref{thm:main}(a) its eigenvalues lie between $\kappa^{-1}$ and $\kappa$, so
+$c^2\le\min\{(\kappa-p)(\kappa-s),\,(p-\kappa^{-1})(s-\kappa^{-1})\}\le(\kappa-s)(s-\kappa^{-1})$. Dividing by $s^2$ and maximizing over $s$
+gives $c^2/s^2\le(\kappa-\kappa^{-1})^2/4$, at $s=2/(\kappa+\kappa^{-1})$. Finally $(\kappa-\kappa^{-1})/2=2\rho/(1-\rho^2)$. Choosing $p$ and $c$
+so that every step is an equality gives a matrix with eigenvalues $\kappa$ and $\kappa^{-1}$, and Theorem~\ref{thm:main}(c) supplies the model.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:sign}]

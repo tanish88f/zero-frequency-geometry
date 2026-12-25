@@ -7,7 +7,7 @@ import pandas as pd
 
 from figstyle import (BAND_BLUE, BAND_GREEN, BAND_ORANGE, BLUE, BLUES, DASH, DOT, FAINT, FULL, GREENS, GREY, INK, LIGHT, MUTED,
                       ORANGE, RUSTS, clean, dot, label, panel, plt, save)
-from longrun import matched_var
+from theory import correlation_limits, horizon_limits, roots
 
 ROOT = Path(__file__).resolve().parent
 RES, FIG, TAB = ROOT / "results", ROOT / "paper" / "figs", ROOT / "paper" / "tables"
@@ -15,124 +15,98 @@ SEED = 20261222                                       # the seed used throughout
 EVENTS = {"Lehman": "2008-09-15", "volatility spike": "2018-02-05", "Covid": "2020-02-20", "rate rises": "2022-06-13"}
 
 
-def horizon_covariance(gamma, a, days):
-    """Covariance of h-day sums divided by h, for h = 1..days, of the VAR(1) with matrix `a` and same-day `gamma`."""
-    lag, total, tilt, out = gamma.copy(), gamma.copy(), np.zeros((2, 2)), []
-    for h in range(1, days + 1):
-        out.append((h * total - tilt) / h)               # sum over |l| < h of (1 - |l|/h) Gamma(l)
-        lag = a @ lag
-        total, tilt = total + lag + lag.T, tilt + h * (lag + lag.T)
-    return np.array(out)
-
-
-def ellipse(cov):
-    """The 95% contour of a centred bivariate normal law with covariance `cov`."""
+def ellipse(m):
+    """The set x' m^-1 x = 1 of a positive definite 2 x 2 matrix m."""
     t = np.linspace(0, 2 * np.pi, 200)
-    w, v = np.linalg.eigh(cov)
-    return np.sqrt(5.991) * (v * np.sqrt(w)) @ np.array([np.cos(t), np.sin(t)])
+    return roots(m)[0] @ np.array([np.cos(t), np.sin(t)])
 
 
-def idea():
-    """Theorem 1 for two markets: one same-day covariance, three long runs. Exact curves and simulated returns."""
-    days, gamma = 500, np.array([[1, .3], [.3, 1]])
-    z = np.random.default_rng(SEED).standard_normal((days + 200, 2))
-    models = []
-    for r in (.9, .3, -.6):
-        a, omega = matched_var(gamma, 4 * np.array([[1, r], [r, 1]]))
-        w, v = np.linalg.eigh(omega)
-        e = z @ ((v * np.sqrt(w)) @ v.T)
-        x = np.zeros_like(e)
-        for t in range(1, len(e)):
-            x[t] = a @ x[t - 1] + e[t]
-        models.append((r, a, x[-days:]))
-
-    W, H = FULL, 4.42
+def principle():
+    """Theorems 1 and 2: what the same-day covariance and the predictability leave open. All curves are exact."""
+    gamma, rho, kappa = np.array([[1, .3], [.3, 1]]), 1 / 3, 2.0
+    h_, _ = roots(gamma)
+    W, H = FULL, 2.5
     fig = plt.figure(figsize=(W, H))
     box = lambda l, b, w, h: fig.add_axes([l / W, b / H, w / W, h / H])
-    side, gap, left = 1.19, .09, .36
-    xs = [left + k * (side + gap) for k in range(3)]
-    horizons = (1, 5, 20)
-    for k, ((r, a, x), x0) in enumerate(zip(models, xs)):
-        color = (BLUE, MUTED, ORANGE)[k]
-        ramp = (BLUES, ("#c9cbce", "#a3a7ac", "#777b80", "#4a4d51", "#222426"), RUSTS)[k]
-        top, mid, low = box(x0, 2.91, side, side), box(x0, 1.33, side, side), box(x0, .3, side, .53)
 
-        top.plot(*x.T, ".", ms=2.1, color=GREY, mew=0)
-        top.plot(*ellipse(gamma), color=INK, lw=.9)
-        fig.text((x0 + side / 2) / W, (H - .02) / H, "long-run correlation " + f"{r:.1f}".replace("-", "−"),
-                 ha="center", va="top", color=color, fontsize=8)
+    # (a) long-run matrices of random autoregressions with predictability 1/3 lie between gamma/2 and 2 gamma
+    a = box(.36, .38, 1.88, 1.88)
+    rng = np.random.default_rng(SEED)
+    for _ in range(40):
+        k = rng.standard_normal((2, 2))
+        k *= rho / np.linalg.norm(k, 2)
+        inv = np.linalg.inv(np.eye(2) - k)
+        a.plot(*ellipse(h_ @ inv @ (np.eye(2) - k @ k.T) @ inv.T @ h_), color=BLUES[0], lw=.45)
+    u = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+    for p in ((kappa, 1 / kappa), (1 / kappa, kappa)):               # highest and lowest long-run correlation
+        a.plot(*ellipse(h_ @ (u * p) @ u.T @ h_), color=BLUES[3], lw=1.0)
+    for m in (gamma / kappa, gamma * kappa):
+        a.plot(*ellipse(m), color=ORANGE, lw=1.3)
+    a.plot(*ellipse(gamma), color=INK, lw=1.3)
+    a.set_xlim(-1.62, 1.62)
+    a.set_ylim(-1.62, 1.62)
+    a.set_aspect("equal")
+    a.set_xticks([-1, 0, 1], ["\u22121", "0", "1"])
+    a.set_yticks([-1, 0, 1], ["\u22121", "0", "1"])
+    a.set_xlabel("series 1", labelpad=1)
+    a.set_ylabel("series 2", labelpad=-2)
+    label(a, -1.57, 1.34, r"$2\Gamma$", RUSTS[3])
+    a.annotate("", (-.84, .84), (-1.3, 1.31), arrowprops=dict(arrowstyle="-", color=RUSTS[3], lw=.6))
+    label(a, .72, -1.5, r"$\Gamma/2$", RUSTS[3])
+    a.annotate("", (.42, -.42), (.74, -1.34), arrowprops=dict(arrowstyle="-", color=RUSTS[3], lw=.6))
+    label(a, 1.13, -.2, r"$\Gamma$", INK)
+    clean(a)
+    panel(a, "a", "Long-run covariance matrices", dx=-.14)
 
-        cov = horizon_covariance(gamma, a, 20)
-        s = 4 * np.array([[1, r], [r, 1]])
-        mid.fill(*ellipse(s), color=ramp[0], alpha=.22, lw=0)
-        mid.plot(*ellipse(s), color=ramp[3], lw=1.3)
-        for h, c in zip(horizons, (ramp[0], ramp[1], ramp[2])):
-            mid.plot(*ellipse(cov[h - 1]), color=c if h > 1 else INK, lw=.9)
+    # (b) long-run correlation against same-day correlation
+    b = box(2.73, .38, 1.88, 1.88)
+    r = np.linspace(-.9999, .9999, 801)
+    for q, shade, edge in ((.6, BAND_ORANGE, RUSTS[1]), (1 / 3, RUSTS[0], RUSTS[2]), (.1, RUSTS[1], RUSTS[3])):
+        low, high = correlation_limits(r, q)
+        b.fill_between(r, low, high, color=shade, lw=0)
+        b.plot(r, low, color=edge, lw=.8)
+        b.plot(r, high, color=edge, lw=.8)
+    b.plot(r, r, color=INK, lw=1.0)
+    for v in correlation_limits(.3, rho):
+        dot(b, .3, v, BLUES[3], size=4.6)
+    b.plot([.3, .3], [-1, 1], color=INK, lw=.5, ls=DOT)
+    b.set_xlim(-1, 1)
+    b.set_ylim(-1, 1)
+    b.set_aspect("equal")
+    b.set_xticks([-1, -.5, 0, .5, 1], ["\u22121", "", "0", "", "1"])
+    b.set_yticks([-1, -.5, 0, .5, 1], ["\u22121", "", "0", "", "1"])
+    b.set_xlabel("same-day correlation", labelpad=1)
+    b.set_ylabel("long-run correlation", labelpad=-2)
+    for q, x, text in ((.6, -.52, r"$\rho=0.6$"), (1 / 3, -.15, r"$1/3$"), (.1, .17, r"$0.1$")):
+        y = correlation_limits(x, q)[1]
+        label(b, x - .03, y + .02, text, INK, ha="right", va="bottom", fontsize=6.8)
+    clean(b)
+    panel(b, "b", "Long-run correlations", dx=-.14)
 
-        walk = x.cumsum(0)
-        low.plot(walk[:, 0], color=ramp[3], lw=.9)
-        low.plot(walk[:, 1], color=ramp[1], lw=.9)
-        low.axhline(0, color=FAINT, lw=.5, zorder=0)
-
-        for ax, lim in ((top, 3.9), (mid, 6.3)):
-            ax.set_xlim(-lim, lim)
-            ax.set_ylim(-lim, lim)
-            ax.set_aspect("equal")
-            ticks = (-3, 0, 3) if ax is top else (-4, 0, 4)
-            ax.set_xticks(ticks)
-            ax.set_yticks(ticks, [str(t).replace("-", "−") for t in ticks] if k == 0 else [])
-            clean(ax)
-        low.set_xlim(0, days)
-        low.set_ylim(-78, 92)
-        low.set_xticks([0, 250, 500], ["0", "250", "500" if k == 2 else ""])
-        low.set_yticks([-50, 0, 50], ["−50", "0", "50"] if k == 0 else [])
-        clean(low)
-        if k == 0:
-            top.set_ylabel("market 2", labelpad=0)
-            mid.set_ylabel("market 2", labelpad=0)
-            low.set_ylabel("running sum", labelpad=-1)
-        if k == 1:
-            mid.set_xlabel("market 1", labelpad=1)
-            low.set_xlabel("day", labelpad=0)
-
-    head = lambda y, t: fig.text(.004, y / H, t, ha="left", va="bottom", fontsize=8)
-    head(4.14, "(a)  one day: the same law")
-    head(2.57, "(b)  per-day covariance of $h$-day sums:  black $h=1$; lines darken for $h=5$, $20$, $\\infty$")
-    head(.87, "(c)  running sums of market 1 (dark) and market 2 (light)")
-
-    d = box(4.73, 1.33, 2.19, 2.77)
-    h = np.arange(1, 401)
-    for r, a, _ in models:
-        cov = horizon_covariance(gamma, a, 400)
-        color = BLUE if r > .5 else (MUTED if r > 0 else ORANGE)
-        rho = cov[:, 0, 1] / np.sqrt(cov[:, 0, 0] * cov[:, 1, 1])
-        d.plot(h, rho, color=color, lw=1.4)
-        d.axhline(r, color=color, lw=.7, ls=DASH)
-        for m in horizons:
-            dot(d, m, rho[m - 1], color, size=3.6)
-    dot(d, 1, .3, INK, size=5)
-    d.fill_between(h, .3, correlation_of(gamma, models[0][1], h), color=BAND_BLUE, lw=0, zorder=0)
-    d.fill_between(h, correlation_of(gamma, models[2][1], h), .3, color=BAND_ORANGE, lw=0, zorder=0)
-    d.set_xscale("log")
-    d.set_xlim(.85, 400)
-    d.set_xticks([1, 5, 20, 100, 400], ["1", "5", "20", "100", "400"])
-    d.minorticks_off()
-    d.set_ylim(-.75, 1.02)
-    d.set_yticks([-.6, 0, .3, .9], ["−0.6", "0", "0.3", "0.9"])
-    d.set_xlabel("return interval (days)")
-    d.set_ylabel("correlation of the two markets", labelpad=0)
-    label(d, 30, .965, "hidden link, up", BLUE)
-    label(d, 30, .335, "none", MUTED)
-    label(d, 30, -.71, "hidden link, down", ORANGE)
-    label(d, 1.15, .22, "same day: 0.3", INK, va="top")
-    clean(d)
-    fig.text(4.36 / W, 4.14 / H, "(d)  correlation by interval", fontsize=8, va="bottom")
-    save(fig, "idea", FIG, ROOT / "figures/idea.png")
-
-
-def correlation_of(gamma, a, h):
-    cov = horizon_covariance(gamma, a, int(h[-1]))
-    return cov[:, 0, 1] / np.sqrt(cov[:, 0, 0] * cov[:, 1, 1])
+    # (c) variance of h-day returns per day, as a multiple of the daily variance
+    c = box(5.12, .38, 1.76, 1.88)
+    days = np.unique(np.r_[np.arange(1, 31), np.round(np.geomspace(30, 250, 30)).astype(int)])
+    for q, colour, name, at in ((.6, RUSTS[1], r"$\rho=0.6$", 4.45), (1 / 3, RUSTS[2], r"$1/3$", 2.25), (.1, RUSTS[3], r"$0.1$", 1.38)):
+        lim = np.array([horizon_limits(q, int(d), 1001) for d in days])
+        c.plot(days, lim[:, 0], color=colour, lw=1.2)
+        c.plot(days, lim[:, 1], color=colour, lw=1.2)
+        k = (1 + q) / (1 - q)
+        for level in (k, 1 / k):
+            c.plot([60, 250], [level, level], color=colour, lw=.8, ls=DOT)
+        label(c, 110, at, name, INK, ha="center", va="center", fontsize=6.8)
+    c.axhline(1, color=INK, lw=1.0)
+    c.set_xscale("log")
+    c.set_yscale("log")
+    c.set_xlim(1, 250)
+    c.set_ylim(.2, 5)
+    c.set_xticks([1, 5, 20, 60, 250], ["1", "5", "20", "60", "250"])
+    c.set_yticks([.25, .5, 1, 2, 4], ["1/4", "1/2", "1", "2", "4"])
+    c.minorticks_off()
+    c.set_xlabel("horizon $h$ (days)", labelpad=1)
+    c.set_ylabel("variance per day, times daily", labelpad=0)
+    clean(c)
+    panel(c, "c", "Variance at every horizon", dx=-.16)
+    save(fig, "principle", FIG, ROOT / "figures/principle.png")
 
 
 def summary(win, reg, shuffled, test, sim, planted):
@@ -160,8 +134,8 @@ def summary(win, reg, shuffled, test, sim, planted):
     a.set_yticks([0, .05, .1, .15])
     a.set_xlabel("window length $W$ (days)")
     a.set_ylabel("cross-layer share, no link", labelpad=1)
-    label(a, 330, .102, "long run,  $3q/(N+3q)$", ORANGE)
-    label(a, 140, .012, "same day,  $q/(N+q)$", BLUE)
+    label(a, 330, .102, "long run,  $3c/(N+3c)$", ORANGE)
+    label(a, 140, .012, "same day,  $c/(N+c)$", BLUE)
     label(a, 262, .056, "gap with\nnothing there", RUSTS[3], va="center", fontsize=6.6)
     clean(a)
     panel(a, "a", "Noise alone separates the two shares", dx=-.17)
@@ -242,7 +216,7 @@ def summary(win, reg, shuffled, test, sim, planted):
     d.set_ylabel("rejected at 5% (%)", labelpad=0)
     clean(d)
     panel(d, "d", "What it can see", dx=-.2)
-    save(fig, "summary", FIG, ROOT / "figures/summary.png")
+    save(fig, "summary", FIG)
 
 
 def timeline(s, high):
@@ -279,7 +253,7 @@ def timeline(s, high):
     label(ax, pd.Timestamp("2014-01-01"), s.HS.min(), "calibration", MUTED, ha="center", fontsize=6.8)
     fig.text(.004, 2.88 / H, "(a)", fontsize=8)
     fig.text(.004, 1.45 / H, "(b)", fontsize=8)
-    save(fig, "timeline", FIG, ROOT / "figures/timeline.png")
+    save(fig, "timeline", FIG)
 
 
 def table(name, spec, head, rows):
@@ -288,7 +262,13 @@ def table(name, spec, head, rows):
                                      encoding="utf-8", newline="\n")
 
 
-def tables(reg, test, pairs, sim, planted):
+def tables(reg, test, pairs, sim, planted, pred):
+    f = pred["full_sample"]
+    rows = [[n[0].upper() + n[1:], str(f[n]["series"]), f"{f[n]['rho']:.2f}", f"{f[n]['noise_median']:.2f}", f"{f[n]['noise_q95']:.2f}"]
+            for n in ("equities", "credit", "rates", "volatility", "all series", "12 components")]
+    w = pred["one_year_windows"]
+    rows.append([f"12 comp., one year (median)", str(w["series"]), f"{w['rho_median']:.2f}", f"{w['noise_median']:.2f}", "--"])
+    table("predictability", "@{}lcccc@{}", "& & & \\multicolumn{2}{c}{Random signs} \\\\\n\\cmidrule(l){4-5}\nSeries & $N$ & $\\hat\\rho$ & median & 95th", rows)
     p, real = reg["shuffled_percentiles_5_50_95"], reg["real_daily_windows"]
     pc = lambda v: f"{100 * v:.0f}\\%"
     rows = [["$R^2$ on same-day statistics", f"{real['r2']:.2f}", f"{p['r2'][1]:.2f}", f"{p['r2'][0]:.2f} to {p['r2'][2]:.2f}", "below 0.90"],
@@ -316,10 +296,10 @@ def main():
     reg, test, sim = load("registered_checks.json"), load("coupling_test.json"), load("simulation.json")
     high = json.loads((ROOT / "registration" / "registered_results.json").read_text())["thresholds"]["HS_high_95"]
     planted = load("planted_link.json")
-    idea()
+    principle()
     summary(pd.read_csv(RES / "windows.csv"), reg, pd.read_csv(RES / "shuffled_draws.csv"), test, sim, planted)
     timeline(pd.read_csv(RES / "registered_series.csv", index_col=0, parse_dates=True), high)
-    tables(reg, test, pd.read_csv(RES / "pairs.csv"), sim, planted)
+    tables(reg, test, pd.read_csv(RES / "pairs.csv"), sim, planted, load("predictability.json"))
 
 
 if __name__ == "__main__":

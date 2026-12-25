@@ -1,4 +1,4 @@
-"""Cross-layer long-run covariance: the estimator, the sign-flip test and the matching construction.
+"""Cross-layer long-run covariance: the estimator and the sign-flip test.
 
 Daily changes are grouped into layers (equities, credit, rates, volatility). Each 252-day window is reduced
 to a few principal components per layer, a ridge VAR(1) is fitted, and the long-run covariance
@@ -76,23 +76,10 @@ def excess(F, mask, ridge=RIDGE):
 
 def sign_flip_test(F, mask, draws=999, seed=0, ridge=RIDGE):
     """Flip the sign of whole days at random. Every day's outer product is unchanged, so the same-day second
-    moments, the principal components and the volatility pattern stay as they are; serial correlation goes.
+    moments, the principal-component weights and the volatility pattern stay as they are; serial correlation goes.
     Returns the excess per window, the flipped excesses (draws, windows) and the one-sided p-value of the mean."""
     rng = np.random.default_rng(seed)
     obs = excess(F, mask, ridge)
     null = np.array([excess(F * rng.choice([-1.0, 1.0], size=F.shape[:2] + (1,)), mask, ridge) for _ in range(draws)])
     p = (1 + (null.mean(1) >= obs.mean()).sum()) / (draws + 1)
     return obs, null, p
-
-
-def matched_var(G, S):
-    """A stationary VAR(1), x' = A x + noise with covariance Omega, whose covariance is G and whose long-run
-    covariance is S. G and S may be any positive definite matrices (Theorem 1)."""
-    w, V = np.linalg.eigh(G)
-    h, hi = V * np.sqrt(w) @ V.T, V / np.sqrt(w) @ V.T
-    P, I = hi @ S @ hi, np.eye(len(G))
-    B = np.linalg.solve(P + I, P - I)
-    B = (B + B.T) / 2
-    A = h @ B @ hi
-    omega = h @ (I - B @ B) @ h
-    return A, (omega + omega.T) / 2

@@ -1,4 +1,4 @@
-\begin{thebibliography}{9}
+\begin{thebibliography}{16}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -25,6 +25,18 @@ Monica Billio, Mila Getmansky, Andrew~W. Lo, and Loriana Pelizzon.
 \newblock \emph{Journal of Financial Economics}, 104\penalty0 (3):\penalty0
   535--559, 2012.
 
+\bibitem[Box and Tiao(1977)]{BoxTiao1977}
+G.~E.~P. Box and G.~C. Tiao.
+\newblock A canonical analysis of multiple time series.
+\newblock \emph{Biometrika}, 64\penalty0 (2):\penalty0 355--365, 1977.
+
+\bibitem[Bradley(2005)]{Bradley2005}
+Richard~C. Bradley.
+\newblock Basic properties of strong mixing conditions. {A} survey and some
+  open questions.
+\newblock \emph{Probability Surveys}, 2:\penalty0 107--144, 2005.
+\newblock \doi{10.1214/154957805100000104}.
+
 \bibitem[Diebold and Yilmaz(2014)]{DieboldYilmaz2014}
 Francis~X. Diebold and Kamil Yilmaz.
 \newblock On the network topology of variance decompositions: Measuring the
@@ -50,11 +62,47 @@ Mark Kritzman, Yuanzhen Li, S{\'e}bastien Page, and Roberto Rigobon.
 \newblock \emph{Journal of Portfolio Management}, 37\penalty0 (4):\penalty0
   112--126, 2011.
 
+\bibitem[Lin and Sinnamon(2012)]{LinSinnamon2012}
+Minghua Lin and Gord Sinnamon.
+\newblock The generalized {W}ielandt inequality in inner product spaces.
+\newblock \emph{Eurasian Mathematical Journal}, 3\penalty0 (1):\penalty0
+  72--85, 2012.
+
 \bibitem[Lo and MacKinlay(1990)]{LoMacKinlay1990}
 Andrew~W. Lo and A.~Craig MacKinlay.
 \newblock An econometric analysis of nonsynchronous trading.
 \newblock \emph{Journal of Econometrics}, 45\penalty0 (1--2):\penalty0
   181--211, 1990.
+
+\bibitem[Lo and MacKinlay(1997)]{LoMacKinlay1997}
+Andrew~W. Lo and A.~Craig MacKinlay.
+\newblock Maximizing predictability in the stock and bond markets.
+\newblock \emph{Macroeconomic Dynamics}, 1\penalty0 (1):\penalty0 102--134,
+  1997.
+\newblock \doi{10.1017/S1365100597002046}.
+
+\bibitem[Paulin(2015)]{Paulin2015}
+Daniel Paulin.
+\newblock Concentration inequalities for {M}arkov chains by {M}arton couplings
+  and spectral methods.
+\newblock \emph{Electronic Journal of Probability}, 20\penalty0 (79):\penalty0
+  1--32, 2015.
+\newblock \doi{10.1214/EJP.v20-4039}.
+
+\bibitem[Peligrad(2012)]{Peligrad2012}
+Magda Peligrad.
+\newblock Central limit theorem for triangular arrays of non-homogeneous
+  {M}arkov chains.
+\newblock \emph{Probability Theory and Related Fields}, 154\penalty0
+  (3--4):\penalty0 409--428, 2012.
+\newblock \doi{10.1007/s00440-011-0371-6}.
+
+\bibitem[von Neumann(1951)]{vonNeumann1951}
+John von Neumann.
+\newblock Eine {S}pektraltheorie f{\"u}r allgemeine {O}peratoren eines
+  unit{\"a}ren {R}aumes.
+\newblock \emph{Mathematische Nachrichten}, 4:\penalty0 258--281, 1951.
+\newblock \doi{10.1002/mana.3210040124}.
 
 \bibitem[Wu(1986)]{Wu1986}
 C.~F.~J. Wu.

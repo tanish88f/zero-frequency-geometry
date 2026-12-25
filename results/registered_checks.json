@@ -52,5 +52,10 @@
   },
   "shuffled_passes_first_test": 0.874,
   "shuffled_fails_false_alarm_rule": 0.667,
-  "shuffled_false_alarm_at_least_real": 0.45
+  "shuffled_false_alarm_at_least_real": 0.45,
+  "planned_code_volatility_control": {
+    "coefficient": -343000000.0,
+    "r2": 0.7227,
+    "r2_without": 0.6958
+  }
 }

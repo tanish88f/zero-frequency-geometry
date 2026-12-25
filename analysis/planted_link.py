@@ -1,6 +1,7 @@
-"""Power on real returns. Random signs remove any serial link from the real factors, then a known long-run link is
-planted without changing the same-day covariance of any window (Theorem 1). How often does the test find it?"""
+"""Power on real returns. Random signs remove any serial correlation from the real factors, then a known long-run link is
+planted without changing the model's same-day covariance of any window (Theorem 1). How often does the test find it?"""
 import json
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -8,7 +9,8 @@ import numpy as np
 
 from market_data import RESULTS, load
 sys.path.insert(0, str(RESULTS.parent))
-from longrun import LAYERS, WINDOW, factors, matched_var, off_mass, off_mask, sign_flip_test, windows
+from longrun import LAYERS, WINDOW, factors, off_mass, off_mask, sign_flip_test, windows
+from theory import matched_var
 
 SEED, REPS, FLIPS, PARTS = 20261222, 200, 99, 4
 SIZES = list(LAYERS.values())
@@ -48,7 +50,7 @@ def job(args):
 
 def main():
     got = {}
-    with ProcessPoolExecutor(2) as ex:
+    with ProcessPoolExecutor(int(os.environ.get("WORKERS", "1"))) as ex:
         for a, t, p in ex.map(job, [(a, k) for a in (0.0, 0.15, 0.3, 0.4, 0.5) for k in range(PARTS)]):
             got.setdefault(a, (t, []))[1].extend(p)
     rows = [{"a": a, "true_excess": round(t, 4), "reject_5pct": round(float(np.mean(np.array(p) <= 0.05)), 4), "replications": len(p)}

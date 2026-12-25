@@ -1,0 +1,65 @@
+{
+  "draws": 999,
+  "seed": 20261222,
+  "full_sample": {
+    "equities": {
+      "series": 13,
+      "days": 4620,
+      "rho": 0.3262,
+      "noise_median": 0.2146,
+      "noise_q95": 0.2769,
+      "p": 0.005
+    },
+    "credit": {
+      "series": 4,
+      "days": 4620,
+      "rho": 0.3246,
+      "noise_median": 0.2482,
+      "noise_q95": 0.3296,
+      "p": 0.068
+    },
+    "rates": {
+      "series": 4,
+      "days": 4620,
+      "rho": 0.3062,
+      "noise_median": 0.0956,
+      "noise_q95": 0.1661,
+      "p": 0.001
+    },
+    "volatility": {
+      "series": 4,
+      "days": 4620,
+      "rho": 0.2028,
+      "noise_median": 0.1346,
+      "noise_q95": 0.1924,
+      "p": 0.025
+    },
+    "all series": {
+      "series": 25,
+      "days": 4620,
+      "rho": 0.471,
+      "noise_median": 0.4045,
+      "noise_q95": 0.4616,
+      "p": 0.023
+    },
+    "12 components": {
+      "series": 12,
+      "days": 4620,
+      "rho": 0.3952,
+      "noise_median": 0.2928,
+      "noise_q95": 0.3694,
+      "p": 0.017
+    }
+  },
+  "one_year_windows": {
+    "same_day_share_median": 0.387,
+    "between_layer_correlation_median": 0.9266,
+    "share_bound_median": 0.7472,
+    "series": 12,
+    "windows": 18,
+    "days": 252,
+    "rho_median": 0.5133,
+    "noise_median": 0.4578,
+    "above_noise_q95": 4
+  }
+}

@@ -1,5 +1,6 @@
 """Size and power of the sign-flip test, and the noise floor, on simulated data. Needs no market data."""
 import json
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -8,7 +9,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from longrun import LAYERS, WINDOW, covariances, matched_var, off_mass, off_mask, sign_flip_test
+from longrun import LAYERS, WINDOW, covariances, off_mass, off_mask, sign_flip_test
+from theory import matched_var
 
 SIZES = list(LAYERS.values())
 N, MASK, WINDOWS, SEED = sum(SIZES), off_mask(SIZES), 18, 20261222
@@ -49,7 +51,7 @@ def main():
     cases, parts = [(0.0, False), (0.0, True), (0.05, True), (0.1, True), (0.15, True), (0.2, True)], 4
     jobs = [(a, g, (400 if a == 0 else 200) // parts, [SEED, i, k]) for i, (a, g) in enumerate(cases) for k in range(parts)]
     got = {}
-    with ProcessPoolExecutor(2) as ex:
+    with ProcessPoolExecutor(int(os.environ.get("WORKERS", "1"))) as ex:
         for a, g, p in ex.map(job, jobs):
             got.setdefault((a, g), []).extend(p)
     w, U = np.linalg.eigh(Q)

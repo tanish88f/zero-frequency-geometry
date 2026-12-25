@@ -4,11 +4,12 @@ The order of the days is shuffled. That keeps every day's cross-section and remo
 every change of regime, so long-run and same-day covariance are equal in truth. The registered pass marks are
 then applied, with windows every 5 days to save time.
 """
+import importlib.util
 import json
 
 import numpy as np
 
-from market_data import CALIBRATION, CALM, RESULTS, load
+from market_data import CALIBRATION, CALM, PRICES, RESULTS, ROOT, load
 import sys
 sys.path.insert(0, str(RESULTS.parent))
 from longrun import LAYERS, WINDOW, factors, off_mask, statistics, windows
@@ -16,6 +17,25 @@ from longrun import LAYERS, WINDOW, factors, off_mask, statistics, windows
 STEP, DRAWS, SEED = 5, 1000, 20261222
 SIZES = list(LAYERS.values())
 MASK = off_mask(SIZES)
+
+
+def volatility_control():
+    """Coefficient the planned code gave its mis-measured volatility control in the calm fit, and the R^2 it added."""
+    sys.dont_write_bytecode = True                                        # leave registration/ as it is
+    spec = importlib.util.spec_from_file_location("registered_test", ROOT / "registration" / "registered_test.py")
+    old = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(old)
+    panel, col2layer, controls, _ = old.load_real(str(PRICES))
+    calm = slice(*old.CALM_CALIB)
+    ridge = old.select_ridge_on_calm(panel.loc[calm], col2layer, old.BASE_CTRL_COLS, controls)[0]
+    R = old.rolling(panel.loc["2011-06-01":calm.stop], col2layer, ridge)  # history for the 2013 windows
+    cols = old.BASE_CTRL_COLS + old.attach_optional_controls(R, controls)
+    fit = old.finite_regression_frame(R.loc[calm], "offmass_S", cols)
+    y = fit["offmass_S"].to_numpy()
+    _, r2, beta = old.ols_fit(y, fit[cols].to_numpy())
+    r2_without = old.ols_fit(y, fit[[c for c in cols if c != "realized_vol"]].to_numpy())[1]
+    return {"coefficient": float(f"{beta[1 + cols.index('realized_vol')]:.3g}"),
+            "r2": round(r2, 4), "r2_without": round(r2_without, 4)}
 
 
 def main():
@@ -51,6 +71,7 @@ def main():
         "shuffled_passes_first_test": round(float((null[:, 0] < 0.9).mean()), 3),
         "shuffled_fails_false_alarm_rule": round(float((null[:, 2] >= 0.05).mean()), 3),
         "shuffled_false_alarm_at_least_real": round(float((null[:, 2] >= evaluate(X, STEP)[2]).mean()), 3),
+        "planned_code_volatility_control": volatility_control(),
     }
     (RESULTS / "registered_checks.json").write_text(json.dumps(out, indent=2) + "\n", newline="\n")
     np.savetxt(RESULTS / "shuffled_draws.csv", null[:, :3], delimiter=",", fmt="%.5f", header=",".join(names[:3]), comments="")

@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "analysis"), str(ROOT / "registration")]
 import registered_test as reg  # noqa: E402
 from coupling_test import holm  # noqa: E402
-from longrun import LAYERS, covariances, excess, factors, matched_var, off_mask, off_mass, sign_flip_test, statistics, windows  # noqa: E402
+from longrun import LAYERS, covariances, excess, factors, off_mask, off_mass, sign_flip_test, statistics, windows  # noqa: E402
+from theory import matched_var  # noqa: E402
 
 SIZES = list(LAYERS.values())
 MASK, N = off_mask(SIZES), sum(SIZES)
@@ -22,20 +23,6 @@ load = lambda n: json.loads((RES / n).read_text())
 def spd(rng, n, floor=0.05):
     M = rng.standard_normal((n, n))
     return M @ M.T + floor * np.eye(n)
-
-
-@pytest.mark.parametrize("seed", range(20))
-def test_theorem_any_pair_is_attained(seed):
-    rng = np.random.default_rng(seed)
-    n = int(rng.integers(2, 9))
-    G, S = spd(rng, n), spd(rng, n)
-    A, omega = matched_var(G, S)
-    assert np.abs(np.linalg.eigvals(A)).max() < 1
-    assert np.linalg.eigvalsh(omega).min() > 0
-    g = np.linalg.solve(np.eye(n * n) - np.kron(A, A), omega.ravel()).reshape(n, n)   # solved, not assumed
-    assert g == pytest.approx(G, rel=1e-6, abs=1e-6)
-    R = np.linalg.inv(np.eye(n) - A)
-    assert R @ omega @ R.T == pytest.approx(S, rel=1e-6, abs=1e-6)
 
 
 def test_long_run_covariance_is_the_sum_of_autocovariances():
@@ -73,7 +60,7 @@ def test_agrees_with_the_original_code():
     new = statistics(factors(windows(X, np.arange(252, len(X))), columns, SIZES), MASK)
     for a, b in (("offmass_S", "off_S"), ("offmass_G", "off_G"), ("avg_corr", "avg_corr"), ("PC1_share", "pc1")):
         assert new[b] == pytest.approx(old[a].to_numpy(), abs=1e-7)
-    assert old.realized_vol.to_numpy() == pytest.approx(1, abs=1e-7)      # the idle control
+    assert old.realized_vol.to_numpy() == pytest.approx(1, abs=1e-7)      # one, up to the constant in the standardization
 
 
 def test_sign_flips_leave_the_same_day_alone():
@@ -132,7 +119,7 @@ def test_numbers_quoted_in_the_paper():
     tex = re.sub(r"\s+", " ", (ROOT / "paper" / "main.tex").read_text(encoding="utf-8"))
     c, r, sim = load("coupling_test.json")["main"], load("registered_checks.json"), load("simulation.json")
     pct = lambda v: f"{100 * v:.0f}\\%"
-    assert f"by {c['excess']:.3f} on average, of which noise alone explains {c['noise']:.3f} ($p={c['p']:.2f}$)" in tex
+    assert f"between markets of {c['excess']:.3f}, of which noise alone explains {c['noise']:.3f} ($p={c['p']:.2f}$)" in tex
     assert f"with 95\\% of them between {c['noise_low']:.3f} and {c['noise_high']:.3f}" in tex
     assert f"pass the first one {pct(r['shuffled_passes_first_test'])}" in tex
     assert f"fail the second one {pct(r['shuffled_fails_false_alarm_rule'])}" in tex
@@ -142,3 +129,11 @@ def test_numbers_quoted_in_the_paper():
     p = {x["a"]: x for x in load("planted_link.json")["test"]}
     assert (f"{p[0.4]['true_excess']:.3f} in {pct(p[0.4]['reject_5pct'])} of samples, {p[0.3]['true_excess']:.3f} in "
             f"{pct(p[0.3]['reject_5pct'])}, and {p[0.15]['true_excess']:.3f} in only {pct(p[0.15]['reject_5pct'])}") in tex
+    q = load("predictability.json")
+    f, w = q["full_sample"], q["one_year_windows"]
+    assert f"$\\hat\\rho={f['12 components']['rho']:.2f}$ against a median of ${f['12 components']['noise_median']:.2f}$" in tex
+    assert f"the 25 series ${f['all series']['rho']:.2f}$ against ${f['all series']['noise_median']:.2f}$" in tex
+    assert f"the median estimate is ${w['rho_median']:.2f}$, noise alone gives ${w['noise_median']:.2f}$" in tex
+    assert f"and {w['above_noise_q95']} of {w['windows']} windows" in tex
+    assert f"already correlated at ${w['between_layer_correlation_median']:.2f}$" in tex
+    assert f"the bound, ${w['share_bound_median']:.3f}$" in tex
